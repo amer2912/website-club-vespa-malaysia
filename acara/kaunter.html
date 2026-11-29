@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=63">
+<link rel="stylesheet" href="../assets/css/style.css?v=64">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +68,7 @@
       <div class="ct-tabs" role="tablist">
         <button type="button" role="tab" data-tab="scan" aria-selected="true" data-en="Scan QR" data-ms="Imbas QR">Scan QR</button>
         <button type="button" role="tab" data-tab="search" aria-selected="false" data-en="Search" data-ms="Cari">Search</button>
+        <button type="button" role="tab" data-tab="walkin" aria-selected="false" hidden data-en="Walk-in sale" data-ms="Jualan walk-in">Walk-in sale</button>
         <button type="button" role="tab" data-tab="summary" aria-selected="false" data-en="Summary" data-ms="Ringkasan">Summary</button>
       </div>
 
@@ -83,6 +84,23 @@
       <div class="panel" data-pane="search" hidden>
         <div class="field"><label for="ct-q" data-en="Name, phone or order number" data-ms="Nama, no. telefon atau no. tempahan">Name, phone or order number</label><input id="ct-q" type="search" autocomplete="off" placeholder="e.g. ALI, 0123, VD-0012" data-en-ph="e.g. ALI, 0123, VD-0012" data-ms-ph="cth ALI, 0123, VD-0012"></div>
         <ul class="history" id="ct-results"></ul>
+      </div>
+
+      <div class="panel" data-pane="walkin" hidden>
+        <h2 style="margin-top:0" data-en="Walk-in sale (paid at the booth)" data-ms="Jualan walk-in (bayar di booth)">Walk-in sale (paid at the booth)</h2>
+        <p class="muted" data-en="Check that the money is in the bank app (or cash received) BEFORE saving. Each sale gets its own order number, which is also the lucky draw number." data-ms="Semak duit sudah masuk di app bank (atau tunai diterima) SEBELUM simpan. Setiap jualan dapat nombor tempahan sendiri, iaitu nombor cabutan bertuah.">Check that the money is in the bank app (or cash received) BEFORE saving. Each sale gets its own order number, which is also the lucky draw number.</p>
+        <form id="wk-form" class="form" novalidate>
+          <div class="field"><label for="wk-name" data-en="Buyer's name" data-ms="Nama pembeli">Buyer's name</label><input id="wk-name" autocomplete="off" autocapitalize="characters" maxlength="120" required></div>
+          <div class="field"><label for="wk-phone" data-en="Phone number" data-ms="No. telefon">Phone number</label><input id="wk-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="0123456789" required></div>
+          <div class="field"><label for="wk-size" data-en="T-shirt size" data-ms="Saiz baju">T-shirt size</label><select id="wk-size" required></select></div>
+          <div class="field"><label for="wk-method" data-en="Paid by" data-ms="Bayar dengan">Paid by</label><select id="wk-method"><option value="bank-qr" data-en="Bank QR / DuitNow" data-ms="QR bank / DuitNow">Bank QR / DuitNow</option><option value="cash" data-en="Cash" data-ms="Tunai">Cash</option></select></div>
+          <label class="check"><input type="checkbox" id="wk-handover" checked> <span data-en="T-shirt handed over now" data-ms="Baju diserahkan sekarang">T-shirt handed over now</span></label>
+          <label class="check"><input type="checkbox" id="wk-paid"> <strong data-en="I have checked: payment received" data-ms="Saya sudah semak: bayaran diterima">I have checked: payment received</strong></label>
+          <button class="btn" type="submit" id="wk-save" data-en="Save sale and get number" data-ms="Simpan jualan dan dapatkan nombor">Save sale and get number</button>
+        </form>
+        <div id="wk-result" class="wk-result" hidden aria-live="polite"></div>
+        <h3 data-en="Walk-in sales" data-ms="Senarai jualan walk-in">Walk-in sales</h3>
+        <ul class="history" id="wk-list"></ul>
       </div>
 
       <div class="panel" data-pane="summary" hidden>
@@ -143,6 +161,6 @@
 <script src="../assets/js/supabase-config.js?v=47"></script>
 <script src="../assets/js/main.js?v=62"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="../assets/js/counter.js?v=57"></script>
+<script src="../assets/js/counter.js?v=58"></script>
 </body>
 </html>

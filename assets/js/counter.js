@@ -32,6 +32,11 @@
       badLink: "Not a valid ticket link or code.", collected: "Collected", notYet: "Not yet", noMatch: "No matches.",
       kPaid: "Paid tickets", kSales: "Total sales", kIn: "Checked in", kGiven: "Items handed over", both: "Both", noSales: "No sales yet.",
       lang: "Bahasa Melayu",
+      wkName: "Please enter the buyer's name.", wkPhone: "Please enter a valid phone number.", wkSize: "Please choose a size.",
+      wkPaid: "Tick the box to confirm the payment has been received.", wkSaving: "Saving…",
+      wkDone: "SAVED · Lucky draw number", wkTell: "Tell the buyer this number. Ticket link (QR):", wkCopy: "Copy WhatsApp message", wkCopied: "Copied.",
+      wkMsg: (no, url, title) => `${title}\nThank you! Your lucky draw number: ${no}\nTicket (QR code): ${url}`,
+      wkHanded: "T-shirt handed over", wkNotHanded: "T-shirt not handed over yet", wkNone: "No walk-in sales yet.", wkAgain: "New sale",
     },
     ms: {
       notSetUp: "Sistem belum disediakan.", fillLogin: "Sila isi username dan kata laluan.", badLogin: "Username atau kata laluan salah.",
@@ -50,6 +55,11 @@
       badLink: "Pautan atau kod tiket tidak sah.", collected: "Diambil", notYet: "Belum", noMatch: "Tiada padanan.",
       kPaid: "Tiket dibayar", kSales: "Jumlah jualan", kIn: "Sudah hadir", kGiven: "Baju diserahkan", both: "Kedua-duanya", noSales: "Belum ada jualan.",
       lang: "English",
+      wkName: "Sila isi nama pembeli.", wkPhone: "Sila isi nombor telefon yang sah.", wkSize: "Sila pilih saiz.",
+      wkPaid: "Tandakan kotak untuk sahkan bayaran sudah diterima.", wkSaving: "Menyimpan…",
+      wkDone: "DISIMPAN · Nombor cabutan bertuah", wkTell: "Beritahu pembeli nombor ini. Pautan tiket (QR):", wkCopy: "Salin mesej WhatsApp", wkCopied: "Disalin.",
+      wkMsg: (no, url, title) => `${title}\nTerima kasih! Nombor cabutan bertuah anda: ${no}\nTiket (kod QR): ${url}`,
+      wkHanded: "Baju sudah diserahkan", wkNotHanded: "Baju belum diserahkan", wkNone: "Belum ada jualan walk-in.", wkAgain: "Jualan baru",
     },
   };
   let lang = "en";
@@ -69,6 +79,7 @@
   let current = null;      // selected event
   let pendingEmail = "";
   let sizeOptions = null;  // sizes the super admin may switch to (null for everyone else)
+  let walkinSizes = null;  // sizes for walk-in sales (null when walk-in is off for this event/login)
 
   /* ---------- login ---------- */
   // Username login: counter accounts are created by AJK in Supabase as
@@ -138,6 +149,13 @@
       const { data, error } = await sb.rpc("event_size_options", { p_event: id });
       if (current?.id === id) sizeOptions = !error && Array.isArray(data) && data.length ? data : null;
     }
+    walkinSizes = null;
+    if (current.can_work) {
+      // Walk-in tab: only for events with walk-in turned on (SQL 019).
+      const { data, error } = await sb.rpc("event_walkin_sizes", { p_event: id });
+      if (current?.id === id) walkinSizes = !error && Array.isArray(data) && data.length ? data : null;
+    }
+    setupWalkin();
     $("#ct-event-name").textContent = `${current.title}${current.can_work ? "" : tr("viewOnly")}`;
     $("#ct-results").innerHTML = "";
     if (!$("[data-pane=summary]").hidden) loadSummary();
@@ -149,7 +167,76 @@
     $$("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.tab; });
     if (b.dataset.tab !== "scan") stopScan();
     if (b.dataset.tab === "summary") loadSummary();
+    if (b.dataset.tab === "walkin") loadWalkins();
   }));
+
+  /* ---------- walk-in sale (paid by bank QR / cash at the booth) ---------- */
+  function setupWalkin() {
+    const tab = $(".ct-tabs [data-tab=walkin]");
+    tab.hidden = !walkinSizes;
+    if (!walkinSizes && tab.getAttribute("aria-selected") === "true") $(".ct-tabs [data-tab=scan]").click();
+    if (!walkinSizes) return;
+    const keep = $("#wk-size").value;
+    $("#wk-size").innerHTML = `<option value="">—</option>` + walkinSizes.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    if (walkinSizes.includes(keep)) $("#wk-size").value = keep;
+  }
+  $("#wk-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#wk-name").value.trim();
+    const phone = $("#wk-phone").value.trim();
+    const size = $("#wk-size").value;
+    if (name.length < 2) { note(tr("wkName"), "error"); $("#wk-name").focus(); return; }
+    if (!/^\+?[0-9][0-9 -]{7,18}$/.test(phone)) { note(tr("wkPhone"), "error"); $("#wk-phone").focus(); return; }
+    if (!size) { note(tr("wkSize"), "error"); $("#wk-size").focus(); return; }
+    if (!$("#wk-paid").checked) { note(tr("wkPaid"), "error"); return; }
+    const btn = $("#wk-save");
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = tr("wkSaving");
+    const { data, error } = await sb.rpc("event_walkin_sale", {
+      p_event: current.id, p_name: name, p_phone: phone, p_size: size,
+      p_method: $("#wk-method").value, p_handover: $("#wk-handover").checked,
+    });
+    btn.disabled = false;
+    btn.textContent = label;
+    const r = Array.isArray(data) ? data[0] : data;
+    if (error || !r) { note(error?.message || "Error", "error"); return; }
+    note("");
+    const url = `${location.origin}/acara/tiket.html?code=${r.ticket_code}`;
+    const box = $("#wk-result");
+    box.innerHTML = `
+      <div class="wk-done">${tr("wkDone")}</div>
+      <div class="wk-no">${esc(r.order_no)}</div>
+      <p><strong>${esc(r.full_name)}</strong> · ${esc(r.shirt_size)} · RM${(r.amount_cents / 100).toLocaleString("en-MY")} · ${r.handed_over ? tr("wkHanded") : tr("wkNotHanded")}</p>
+      <p class="muted">${tr("wkTell")}<br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></p>
+      <div class="form-actions"><button class="btn btn--line btn--small" type="button" id="wk-copy">${tr("wkCopy")}</button><button class="btn btn--small" type="button" id="wk-again">${tr("wkAgain")}</button></div>`;
+    box.hidden = false;
+    $("#wk-form").hidden = true;
+    $("#wk-copy").addEventListener("click", async () => {
+      const text = tr("wkMsg", r.order_no, url, current.title);
+      try { await navigator.clipboard.writeText(text); note(tr("wkCopied"), "success"); } catch { window.prompt(tr("wkCopy"), text); }
+    });
+    $("#wk-again").addEventListener("click", () => {
+      $("#wk-name").value = ""; $("#wk-phone").value = ""; $("#wk-size").value = ""; $("#wk-paid").checked = false; $("#wk-handover").checked = true;
+      box.hidden = true; $("#wk-form").hidden = false; note(""); $("#wk-name").focus();
+    });
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    loadWalkins();
+  });
+  async function loadWalkins() {
+    if (!walkinSizes) return;
+    const { data, error } = await sb.from("event_orders")
+      .select("ticket_code, order_no, full_name, phone, shirt_size, paid_at, shirt_collected_at")
+      .eq("event_id", current.id).eq("status", "paid").like("provider_ref", "walkin-%")
+      .order("paid_at", { ascending: false }).limit(50);
+    if (error) { $("#wk-list").innerHTML = `<li class="muted">${esc(error.message)}</li>`; return; }
+    $("#wk-list").innerHTML = (data || []).map((r) => `
+      <li><button type="button" class="ct-row" data-code="${esc(r.ticket_code)}">
+        <span><strong>${esc(r.order_no)}</strong> · ${esc(r.full_name)}<span class="muted"> · ${esc(r.phone)} · ${esc(time(r.paid_at))}</span></span>
+        <span class="pill ${r.shirt_collected_at ? "pill--active" : "pill--new"}">${esc(r.shirt_size)} · ${r.shirt_collected_at ? tr("collected") : tr("notYet")}</span>
+      </button></li>`).join("") || `<li class="muted">${tr("wkNone")}</li>`;
+  }
+  $("#wk-list").addEventListener("click", (e) => { const b = e.target.closest("[data-code]"); if (b) openTicket(b.dataset.code); });
 
   /* ---------- ticket card ---------- */
   const dlg = $("#ct-card-dialog");
@@ -382,6 +469,7 @@
     if (dlg.open && $("#ct-card").dataset.code) openTicket($("#ct-card").dataset.code);
     if (!$("[data-pane=summary]").hidden) loadSummary();
     if (!$("[data-pane=search]").hidden) search();
+    if (!$("[data-pane=walkin]").hidden) loadWalkins();
   });
   applyStaticText();
   start();

@@ -771,3 +771,9 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .policy-contact { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
 .footer-policies { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .footer-policies a { color: inherit; opacity: .8; }
+
+/* counter: walk-in sale */
+.wk-result { margin: 8px 0 20px; padding: 18px; border: 2px solid var(--ink); background: #fff; }
+.wk-done { font-weight: 700; font-size: .9rem; letter-spacing: .04em; color: var(--ink-2); }
+.wk-no { font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 800; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wk-result a { word-break: break-all; }
