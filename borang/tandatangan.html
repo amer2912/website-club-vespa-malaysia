@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandatangan Dokumen | Vespa Club Malaysia</title>
+<meta name="description" content="Semak dan tandatangan dokumen Kelab Vespa Malaysia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111214">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=66">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Vespa Club Malaysia home">
+      <img src="../assets/img/logo.png" alt="" width="46" height="46">
+      <span class="brand-text">Vespa Club Malaysia<small>Kelab Vespa Malaysia</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../team.html">Team</a>
+      <a href="../events.html">Events</a>
+      <a href="../shop.html">Shop</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../ahli/">Members</a>
+      <a class="btn" data-join href="../ahli/">Join the club</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="portal">
+  <div class="wrap">
+    <section class="doc-wrap">
+      <div id="sg-loading" class="center" style="padding:60px 0"><div class="spinner" aria-hidden="true"></div><p class="muted">Memuatkan dokumen…</p></div>
+      <div id="sg-msg" class="notice" hidden aria-live="polite" style="margin-bottom:16px"></div>
+      <div id="sg-doc"></div>
+
+      <form id="sg-form" class="panel doc-signform no-print" hidden novalidate>
+        <h2 id="sg-title">Tandatangan anda</h2>
+        <p id="sg-intro">Semak butiran di atas. Jika betul, taip nama penuh anda dan tandatangan di dalam kotak.</p>
+        <div class="form-row">
+          <div class="field"><label for="sg-name">Nama penuh <span class="req">*</span></label><input id="sg-name" maxlength="120" autocomplete="name" required></div>
+          <div class="field" id="sg-ic-field"><label for="sg-ic">No. K/P (pilihan)</label><input id="sg-ic" maxlength="20" inputmode="numeric" placeholder="cth. 900101-14-5555"></div>
+        </div>
+        <div class="field">
+          <label for="sg-pad">Tandatangan <span class="req">*</span></label>
+          <canvas id="sg-pad" class="sig-pad" aria-label="Kotak tandatangan. Lukis tandatangan anda dengan jari atau tetikus."></canvas>
+          <span class="hint">Lukis dengan jari (telefon) atau tetikus. <button type="button" class="link-btn" id="sg-clear">Padam &amp; ulang</button></span>
+        </div>
+        <label class="check doc-agree"><input type="checkbox" id="sg-agree"> <span id="sg-agree-text">Saya mengesahkan butiran dokumen ini adalah betul.</span></label>
+        <div class="form-actions"><button class="btn" type="submit" id="sg-submit">Hantar tandatangan</button></div>
+      </form>
+
+      <div class="form-actions no-print" id="sg-print-wrap" style="justify-content:center;margin-top:20px" hidden>
+        <button class="btn btn--line btn--small" type="button" id="sg-print">Cetak / Simpan PDF</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/img/logo.png" alt="Vespa Club Malaysia badge" width="72" height="72" loading="lazy">
+        <strong>Kelab Vespa Malaysia</strong>
+        <p>Vespa Club Malaysia. Registered with the Registrar of Societies Malaysia (ROS), PPM-010-14-02082019.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About us</a></li>
+          <li><a href="../team.html">Team</a></li>
+          <li><a href="../events.html">Events &amp; news</a></li>
+          <li><a href="../shop.html">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact" data-email>vespaclubmalaysia1946 [at] gmail.com</a></li>
+          <li>40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="socials">
+          <a href="https://www.facebook.com/vespaclubmalaysia/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a>
+          <a href="https://www.instagram.com/vespaclubmalaysia/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#contact" data-email aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+        <p style="margin-top:22px"><a class="link-arrow" data-join href="../ahli/" style="color:#fff">Join membership <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Kelab Vespa Malaysia (Vespa Club Malaysia). All rights reserved.</span>
+      <span class="footer-policies"><a href="../privacy-policy.html">Privacy Policy</a><a href="../refund-policy.html">Refund Policy</a><a href="../shipping-policy.html">Shipping &amp; Returns</a><a href="../contact.html">Contact</a></span>
+      <span>More than just a ride.</span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=47"></script>
+<script src="../assets/js/main.js?v=62"></script>
+<script src="../assets/js/doc-render.js?v=2"></script>
+<script src="../assets/js/tandatangan.js?v=1"></script>
+</body>
+</html>
