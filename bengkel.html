@@ -60,7 +60,7 @@
     <div class="wk-controls">
       <div class="field wk-search"><label for="wk-q">Search · Cari</label><input id="wk-q" type="search" autocomplete="off" placeholder="Name, town or service · Nama, bandar"></div>
       <div class="wk-chips" role="group" aria-label="State · Negeri">
-        <button type="button" class="wk-chip" data-state="all" aria-pressed="true">All states · Semua <span>0</span></button>
+        <button type="button" class="wk-chip" data-state="all" aria-pressed="true">All states · Semua <span>1</span></button>
         <button type="button" class="wk-chip is-empty" data-state="johor" aria-pressed="false">Johor <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="kedah" aria-pressed="false">Kedah <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="kelantan" aria-pressed="false">Kelantan <span>0</span></button>
@@ -74,12 +74,12 @@
         <button type="button" class="wk-chip is-empty" data-state="sarawak" aria-pressed="false">Sarawak <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="selangor" aria-pressed="false">Selangor <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="terengganu" aria-pressed="false">Terengganu <span>0</span></button>
-        <button type="button" class="wk-chip is-empty" data-state="kuala-lumpur" aria-pressed="false">W.P. Kuala Lumpur <span>0</span></button>
+        <button type="button" class="wk-chip" data-state="kuala-lumpur" aria-pressed="false">W.P. Kuala Lumpur <span>1</span></button>
         <button type="button" class="wk-chip is-empty" data-state="labuan" aria-pressed="false">W.P. Labuan <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="putrajaya" aria-pressed="false">W.P. Putrajaya <span>0</span></button>
       </div>
     </div>
-    <div class="notice notice--info" data-compiling>The list is being compiled. Check back soon, or suggest a workshop below. · Senarai sedang disusun.</div>
+    
     <p class="muted wk-count" data-count aria-live="polite"></p>
     <div class="wk-list">
       <section class="wk-state wk-state--empty" id="johor" data-state="johor" hidden>
@@ -134,9 +134,16 @@
         <h2 class="wk-state__title">Terengganu</h2>
         <p class="muted">No workshops listed in Terengganu yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Terengganu.</p>
       </section>
-      <section class="wk-state wk-state--empty" id="kuala-lumpur" data-state="kuala-lumpur" hidden>
-        <h2 class="wk-state__title">W.P. Kuala Lumpur</h2>
-        <p class="muted">No workshops listed in W.P. Kuala Lumpur yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di W.P. Kuala Lumpur.</p>
+      <section class="wk-state" id="kuala-lumpur" data-state="kuala-lumpur">
+        <h2 class="wk-state__title">W.P. Kuala Lumpur <span>1 workshop</span></h2>
+        <div class="wk-grid">
+        <article class="wk-card" data-search="vespa empire enterprise taman danau kota no. 40, jalan 8/23e, taman danau kota, 53300 kuala lumpur w.p. kuala lumpur regular servicing, restoration, spare parts · servis berkala, restorasi, alat ganti moden klasik">
+          <div class="wk-card__head"><h3>Vespa Empire Enterprise</h3><div class="wk-tags"><span class="wk-tag wk-tag--moden">Modern · Moden</span><span class="wk-tag wk-tag--klasik">Classic · Klasik</span></div></div>
+          <p class="wk-area">Taman Danau Kota, W.P. Kuala Lumpur</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>No. 40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Friday: 9:00 am – 6:00 pm (break 1:00 – 2:00 pm)<br>Saturday: 9:00 am – 5:00 pm (break 1:00 – 2:00 pm)<br>Sunday: closed · Ahad: tutup</dd></div><div><dt>Phone · Telefon</dt><dd>Amir · <a href="tel:+60133101135">+60 13-310 1135</a><br>Haikal · <a href="tel:+60169208820">+60 16-920 8820</a></dd></div><div><dt>Services · Servis</dt><dd>Regular servicing, restoration, spare parts · Servis berkala, restorasi, alat ganti</dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60133101135">Call Amir</a><a class="btn btn--small btn--line" href="https://wa.me/60133101135" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Vespa%20Empire%20Enterprise%2C%20No.%2040%2C%20Jalan%208/23E%2C%20Taman%20Danau%20Kota%2C%2053300%20Kuala%20Lumpur" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=No.%2040%2C%20Jalan%208/23E%2C%20Taman%20Danau%20Kota%2C%2053300%20Kuala%20Lumpur&amp;navigate=yes" target="_blank" rel="noopener">Waze</a><a class="btn btn--small btn--line" href="https://www.facebook.com/vespacentretamandanaukota" target="_blank" rel="noopener">Facebook</a></div>
+        </article>
+        </div>
       </section>
       <section class="wk-state wk-state--empty" id="labuan" data-state="labuan" hidden>
         <h2 class="wk-state__title">W.P. Labuan</h2>
@@ -148,8 +155,8 @@
       </section>
     </div>
     <p class="muted wk-nomatch" data-nomatch hidden>No workshops match your search. · Tiada bengkel sepadan.</p>
-    
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": []}</script>
+    <p class="muted wk-none" data-none>No listings yet · Belum ada senarai: Johor, Kedah, Kelantan, Melaka, Negeri Sembilan, Pahang, Perak, Perlis, Pulau Pinang, Sabah, Sarawak, Selangor, Terengganu, W.P. Labuan, W.P. Putrajaya.</p>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutoRepair", "name": "Vespa Empire Enterprise", "telephone": "+60 13-310 1135", "address": {"@type": "PostalAddress", "streetAddress": "No. 40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur", "addressLocality": "Taman Danau Kota", "addressRegion": "W.P. Kuala Lumpur", "addressCountry": "MY"}}]}</script>
     <!-- BENGKEL:END -->
   </div>
 </section>

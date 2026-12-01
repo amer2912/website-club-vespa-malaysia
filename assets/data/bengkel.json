@@ -1,4 +1,21 @@
 {
   "updated": "2026-12-01",
-  "workshops": []
+  "workshops": [
+    {
+      "name": "Vespa Empire Enterprise",
+      "state": "Kuala Lumpur",
+      "area": "Taman Danau Kota",
+      "address": "No. 40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur",
+      "hours": [
+        "Monday – Friday: 9:00 am – 6:00 pm (break 1:00 – 2:00 pm)",
+        "Saturday: 9:00 am – 5:00 pm (break 1:00 – 2:00 pm)",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "Amir: +60 13-310 1135; Haikal: +60 16-920 8820",
+      "whatsapp": true,
+      "types": ["moden", "klasik"],
+      "services": "Regular servicing, restoration, spare parts · Servis berkala, restorasi, alat ganti",
+      "social": "https://www.facebook.com/vespacentretamandanaukota"
+    }
+  ]
 }

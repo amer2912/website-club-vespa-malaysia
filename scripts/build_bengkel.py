@@ -115,7 +115,8 @@ def card(w):
     acts.append(f'<a class="btn btn--small btn--line" href="{e(maps)}" target="_blank" rel="noopener">Google Maps</a>')
     acts.append(f'<a class="btn btn--small btn--line" href="https://waze.com/ul?q={urllib.parse.quote(addr or name + ", " + state)}&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>')
     if w.get("social"):
-        acts.append(f'<a class="btn btn--small btn--line" href="{e(w["social"])}" target="_blank" rel="noopener">Facebook / IG</a>')
+        net = "Facebook" if "facebook." in w["social"] else "Instagram" if "instagram." in w["social"] else "Facebook / IG"
+        acts.append(f'<a class="btn btn--small btn--line" href="{e(w["social"])}" target="_blank" rel="noopener">{net}</a>')
     search = " ".join([name, area, addr, state, w.get("services", ""), " ".join(types)]).lower()
     return f'''        <article class="wk-card" data-search="{e(search)}">
           <div class="wk-card__head"><h3>{e(name)}</h3><div class="wk-tags">{tags}</div></div>
