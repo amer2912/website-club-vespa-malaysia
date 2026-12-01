@@ -125,6 +125,18 @@
       "phone": "014-507 5383",
       "whatsapp": true,
       "types": []
+    },
+    {
+      "name": "Vespa Lambretta SE'ROH",
+      "state": "Pahang",
+      "area": "Sungai Karang, Kuantan",
+      "address": "No. 22, Lorong SKD 6/2, Sungai Karang Damai, 26100 Kuantan, Pahang",
+      "hours": [
+        "Daily: 12:00 pm – 12:00 am · Setiap hari"
+      ],
+      "phone": "",
+      "whatsapp": true,
+      "types": []
     }
   ]
 }
