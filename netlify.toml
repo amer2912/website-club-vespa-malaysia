@@ -3,7 +3,7 @@
 # never put online.
 
 [build]
-  command = "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml favicon.ico ahli acara assets dist/"
+  command = "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml favicon.ico ahli acara borang assets dist/"
   publish = "dist"
 
 # Security headers for every page.
@@ -34,6 +34,18 @@
 # Staff-only pages stay out of search engines.
 [[headers]]
   for = "/acara/kaunter*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Signing links carry a private code in the address, like tickets.
+[[headers]]
+  for = "/borang/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/ahli/borang*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

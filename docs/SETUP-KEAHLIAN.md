@@ -382,3 +382,29 @@ Acara boleh ada harga lebih rendah untuk **ahli VCM aktif**, contohnya Vespa Day
 - **Pertanyaan biasa ahli:**
   - *Harga masih RM50 selepas log masuk:* ahli guna emel lain daripada rekod keahlian, atau keahlian tamat sebelum tarikh acara. Semak di halaman admin portal.
   - *Kod tidak sampai:* semak folder spam/promotions, tunggu 1 minit, tekan "resend".
+
+## Borang & baucar bayaran (fail 020)
+AJK boleh isi **baucar bayaran** di `ahli/borang.html` (butang "Borang & Baucar" di halaman Members). Setiap baucar mendapat nombor automatik `VCM-PV-<tahun>-<nombor>` dan satu **pautan tandatangan peribadi** untuk setiap orang:
+
+- **Checker** (Pengerusi, Setiausaha, Penolong Bendahari atau nama lain) menyemak dan meluluskan.
+- **Penerima** wang menandatangani akuan terima bayaran (boleh isi No. K/P).
+
+### Persediaan satu kali
+1. **SQL Editor:** jalankan `supabase/migrations/020_documents_vouchers.sql`. Perlu fail 007 sudah dijalankan. Selamat dijalankan semula.
+2. Tiada Edge Function baharu. Laman `borang/` sudah termasuk dalam arahan build Netlify.
+
+### Cara guna
+1. Log masuk portal ahli dengan emel AJK, buka **Borang & Baucar**, klik **+ Baucar bayaran baharu**.
+2. Isi penerima, butiran dan amaun (boleh banyak baris), kaedah dan rujukan bayaran, dan pilih Checker.
+3. Klik **Simpan & dapatkan pautan**. Tekan **WhatsApp** (mesej siap ditulis) atau **Salin** untuk setiap orang.
+4. Penerima pautan buka di telefon, semak baucar, taip nama, lukis tandatangan dengan jari dan tekan **Hantar tandatangan**. Tiada log masuk diperlukan.
+5. Status bertukar kepada **Lengkap** selepas semua menandatangani. Tekan **Cetak / Simpan PDF** untuk fail kewangan. Penerima juga boleh simpan PDF dari pautan mereka.
+
+### Peraturan (dikuatkuasakan oleh pangkalan data)
+- Hanya AJK **editor** boleh cipta atau batalkan baucar. AJK **viewer** boleh lihat dan cetak sahaja.
+- Setiap pautan boleh ditandatangani **sekali sahaja**. Baucar yang **dibatalkan** tidak boleh ditandatangani lagi.
+- Pautan ialah kunci: sesiapa yang memegangnya boleh menandatangani bagi pihak orang itu. Hantar terus kepada orang berkenaan sahaja.
+- Nama dan masa setiap tandatangan direkodkan. Baucar tidak boleh diubah selepas disimpan; jika tersilap, batalkan dan buat baharu.
+
+### Jenis borang lain kemudian
+Jadual `documents` dan `document_signers` dibina untuk borang lain juga (contoh: akuan terima elaun crew, surat lantikan vendor, tuntutan perbelanjaan). Tambah jenis baharu dalam `doc_prefix()` dan kekangan `documents_doc_type_check` dalam SQL, kemudian bina borangnya dalam `assets/js/borang.js` dan susun atur cetaknya dalam `assets/js/doc-render.js`.

@@ -777,3 +777,57 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .wk-done { font-weight: 700; font-size: .9rem; letter-spacing: .04em; color: var(--ink-2); }
 .wk-no { font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 800; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .wk-result a { word-break: break-all; }
+
+/* forms & payment vouchers (ahli/borang.html, borang/tandatangan.html) */
+.form-section > .h3 { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mint-dark); }
+.doc-wrap { max-width: 860px; margin: 0 auto; }
+.doc { background: #fff; border: 1px solid var(--line); padding: clamp(18px, 4vw, 40px); color: var(--ink); font-size: .93rem; }
+.doc--cancelled { opacity: .75; }
+.doc-lh { display: flex; gap: 14px; align-items: center; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 18px; }
+.doc-lh img { width: 64px; height: 64px; flex: none; }
+.doc-lh div { display: grid; gap: 2px; font-size: .8rem; color: var(--ink-2); }
+.doc-lh strong { font-size: .95rem; color: var(--ink); }
+.doc-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.doc-head h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; color: var(--navy); letter-spacing: .02em; }
+.doc-meta th, .doc-kv th { text-align: left; font-weight: 500; color: var(--muted); padding: 3px 14px 3px 0; vertical-align: top; white-space: nowrap; }
+.doc-meta td, .doc-kv td { padding: 3px 0; overflow-wrap: anywhere; }
+.doc-kv { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
+.doc-kv th { width: 34%; }
+.doc-items { width: 100%; border-collapse: collapse; margin: 6px 0 8px; }
+.doc-items th { background: var(--navy); color: #fff; text-align: left; padding: 8px 10px; font-size: .78rem; letter-spacing: .06em; }
+.doc-items td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.doc-items .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc-items tfoot td { font-weight: 800; border-top: 2px solid var(--navy); border-bottom: 0; background: #eefaf5; }
+.doc-words { font-style: italic; margin: 0 0 16px; font-size: .88rem; }
+.doc-signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 22px; }
+.doc-sign { font-size: .85rem; break-inside: avoid; }
+.doc-sign__label { font-weight: 700; margin-bottom: 6px; }
+.doc-sign__pad { height: 84px; display: flex; align-items: flex-end; }
+.doc-sign__pad img { max-height: 80px; max-width: 100%; }
+.doc-sign__line { border-top: 1px dotted var(--ink); margin: 2px 0 6px; }
+.doc-sign__name { font-weight: 700; }
+.doc-sign__time { color: var(--muted); font-size: .75rem; margin-top: 4px; }
+.doc-foot { margin: 24px 0 0; font-size: .75rem; color: var(--muted); }
+.doc-signform { margin-top: 20px; }
+.sig-pad { width: 100%; height: 180px; border: 2px dashed #b9c0c9; border-radius: 10px; background: #fcfcfd; touch-action: none; cursor: crosshair; }
+.doc-agree { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; margin: 4px 0 14px; }
+.doc-agree input { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.sign-links { display: grid; gap: 12px; }
+.sign-link { border: 1px solid var(--line); padding: 12px; border-radius: 10px; display: grid; gap: 8px; }
+.sign-link__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sign-link__row input { flex: 1 1 260px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .82rem; }
+@media (max-width: 640px) { .nv-item { grid-template-columns: 1fr 110px auto !important; } .doc-kv th { width: 40%; white-space: normal; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; }
+  .portal .wrap { padding: 0 !important; max-width: none; }
+  .site-header, .site-footer, .skip, .no-print, #sg-msg, #sg-loading { display: none !important; }
+  .portal { padding: 0 !important; background: #fff !important; min-height: 0 !important; }
+  .doc { border: 0; padding: 0; font-size: 10.5pt; }
+  .doc-items th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc-items tfoot td, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.printing-doc #bv-main, body.printing-doc #bv-loading, body.printing-doc #bv-denied { display: none !important; }
+  body.printing-doc #doc-dialog { position: static; margin: 0; padding: 0; border: 0; width: auto; max-width: none; max-height: none; box-shadow: none; overflow: visible; }
+  body.printing-doc #doc-dialog .panel { padding: 0; }
+  body.printing-doc #doc-dialog::backdrop { display: none; }
+}
