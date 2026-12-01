@@ -139,6 +139,21 @@
       "phone": "014-801 1419",
       "whatsapp": true,
       "types": []
+    },
+    {
+      "name": "Miu Scootershop",
+      "state": "Pulau Pinang",
+      "area": "George Town",
+      "address": "19, Halaman Ariffin, 10400 George Town, Pulau Pinang",
+      "hours": [
+        "Monday – Saturday: 10:00 am – 10:00 pm",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "017-262 0203",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
     }
   ]
 }
