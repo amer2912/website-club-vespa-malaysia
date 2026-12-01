@@ -808,6 +808,18 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .doc-sign__name { font-weight: 700; }
 .doc-sign__time { color: var(--muted); font-size: .75rem; margin-top: 4px; }
 .doc-foot { margin: 24px 0 0; font-size: .75rem; color: var(--muted); }
+.doc-party { margin: 0 0 12px; line-height: 1.5; }
+.doc-party__h { font-size: .74rem; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+.doc-subject { margin: 0 0 10px; }
+.doc-totals { width: min(320px, 100%); margin: 6px 0 4px auto; border-collapse: collapse; }
+.doc-totals td { padding: 5px 10px; }
+.doc-totals .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc-totals__grand td { font-weight: 800; border-top: 2px solid var(--navy); background: #eefaf5; }
+.doc-box { background: #f5f8fb; border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 12px; margin: 12px 0; font-size: .88rem; line-height: 1.55; }
+.doc-box b { display: block; color: var(--navy); margin-bottom: 3px; }
+.doc-box--paid { background: #eefaf5; border-color: #b8ecd8; }
+.doc-box--paid b { color: #0c7a55; }
+.doc-note { font-size: .85rem; color: var(--ink-2); margin: 8px 0 0; }
 .doc-signform { margin-top: 20px; }
 .sig-pad { width: 100%; height: 180px; border: 2px dashed #b9c0c9; border-radius: 10px; background: #fcfcfd; touch-action: none; cursor: crosshair; }
 .doc-agree { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; margin: 4px 0 14px; }
@@ -816,7 +828,7 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .sign-link { border: 1px solid var(--line); padding: 12px; border-radius: 10px; display: grid; gap: 8px; }
 .sign-link__row { display: flex; flex-wrap: wrap; gap: 8px; }
 .sign-link__row input { flex: 1 1 260px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .82rem; }
-@media (max-width: 640px) { .nv-item { grid-template-columns: 1fr 110px auto !important; } .doc-kv th { width: 40%; white-space: normal; } }
+@media (max-width: 640px) { .nv-item { grid-template-columns: 1fr 110px auto !important; } .ln-item { grid-template-columns: 1fr 64px 100px auto !important; } .doc-kv th { width: 40%; white-space: normal; } }
 @media print {
   @page { size: A4; margin: 14mm; }
   body { background: #fff !important; }
@@ -825,7 +837,7 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
   .portal { padding: 0 !important; background: #fff !important; min-height: 0 !important; }
   .doc { border: 0; padding: 0; font-size: 10.5pt; }
   .doc-items th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .doc-items tfoot td, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc-items tfoot td, .pill, .doc-totals__grand td, .doc-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body.printing-doc #bv-main, body.printing-doc #bv-loading, body.printing-doc #bv-denied { display: none !important; }
   body.printing-doc #doc-dialog { position: static; margin: 0; padding: 0; border: 0; width: auto; max-width: none; max-height: none; box-shadow: none; overflow: visible; }
   body.printing-doc #doc-dialog .panel { padding: 0; }

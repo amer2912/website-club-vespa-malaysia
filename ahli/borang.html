@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=65">
+<link rel="stylesheet" href="../assets/css/style.css?v=66">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,22 +51,26 @@
 
     <section id="bv-main" hidden>
       <div class="portal-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-        <div><span class="eyebrow">AJK</span><h1>Borang &amp; Baucar</h1><p class="muted">Isi baucar bayaran, kemudian hantar pautan kepada Checker dan penerima untuk ditandatangani.</p></div>
+        <div><span class="eyebrow">AJK</span><h1>Borang &amp; Baucar</h1><p class="muted">Baucar bayaran (wang keluar, perlu tandatangan), invois dan resit (wang masuk). Setiap dokumen ada pautan untuk dihantar melalui WhatsApp.</p></div>
         <div class="form-actions">
-          <button class="btn btn--small editor-only" type="button" id="bv-new">+ Baucar bayaran baharu</button>
+          <button class="btn btn--small editor-only" type="button" id="bv-new">+ Baucar bayaran</button>
+          <button class="btn btn--small editor-only" type="button" id="bv-new-inv">+ Invois</button>
+          <button class="btn btn--small editor-only" type="button" id="bv-new-res">+ Resit</button>
           <a class="btn btn--line btn--small" href="admin.html">Members</a>
           <a class="btn btn--line btn--small" href="dashboard.html">Dashboard</a>
         </div>
       </div>
       <div id="bv-msg" class="notice" hidden aria-live="polite" style="margin-bottom:16px"></div>
       <div class="toolbar">
-        <div class="field"><label for="bv-search">Cari</label><input id="bv-search" type="search" placeholder="No. baucar, penerima, program atau tujuan"></div>
+        <div class="field"><label for="bv-search">Cari</label><input id="bv-search" type="search" placeholder="No. dokumen, nama, program atau perkara"></div>
+        <div class="field" style="flex:0 1 200px"><label for="bv-type">Jenis</label>
+          <select id="bv-type"><option value="all">Semua</option><option value="payment_voucher">Baucar bayaran</option><option value="invoice">Invois</option><option value="receipt">Resit</option></select></div>
         <div class="field" style="flex:0 1 220px"><label for="bv-status">Status</label>
-          <select id="bv-status"><option value="all">Semua</option><option value="pending">Menunggu tandatangan</option><option value="completed">Lengkap</option><option value="cancelled">Dibatalkan</option></select></div>
+          <select id="bv-status"><option value="all">Semua</option><option value="pending">Menunggu tandatangan / belum bayar</option><option value="completed">Lengkap / dibayar</option><option value="cancelled">Dibatalkan</option></select></div>
       </div>
       <div class="table-scroll">
-        <table class="table table--compact">
-          <thead><tr><th>No. baucar</th><th>Tarikh</th><th>Dibayar kepada</th><th>Program / tujuan</th><th style="text-align:right">Jumlah</th><th>Tandatangan</th><th>Status</th><th></th></tr></thead>
+        <table class="table" style="min-width:1100px">
+          <thead><tr><th>No.</th><th>Jenis</th><th>Tarikh</th><th>Pihak</th><th>Program / perkara</th><th style="text-align:right">Jumlah</th><th>Tandatangan / bayaran</th><th>Status</th><th></th></tr></thead>
           <tbody id="bv-rows"></tbody>
         </table>
       </div>
@@ -131,6 +135,106 @@
       </div>
     </dialog>
 
+
+    <dialog class="modal modal--wide" id="inv-dialog">
+      <div class="panel">
+        <h2>Invois baharu</h2>
+        <p>Nombor invois (VCM-INV-tahun-nombor) diberi secara automatik. Invois tidak perlu tandatangan.</p>
+        <form id="inv-form" class="form" novalidate>
+          <div class="form-section"><h3 class="h3">Dibilkan kepada</h3>
+            <div class="form-row">
+              <div class="field"><label for="iv-name">Nama syarikat / individu <span class="req">*</span></label><input id="iv-name" maxlength="150" required placeholder="cth. Clikcomm Sdn Bhd"></div>
+              <div class="field"><label for="iv-attn">U.P. (untuk perhatian)</label><input id="iv-attn" maxlength="120" placeholder="cth. Encik Izzudin"></div>
+            </div>
+            <div class="field"><label for="iv-address">Alamat</label><textarea id="iv-address" rows="2" maxlength="300"></textarea></div>
+            <div class="form-row">
+              <div class="field"><label for="iv-phone">No. telefon (WhatsApp)</label><input id="iv-phone" maxlength="25" inputmode="tel"></div>
+              <div class="field"><label for="iv-email">Emel</label><input id="iv-email" type="email" maxlength="120"></div>
+            </div>
+          </div>
+          <div class="form-section"><h3 class="h3">Perkara</h3>
+            <div class="form-row">
+              <div class="field"><label for="iv-subject">Perkara</label><input id="iv-subject" maxlength="200" placeholder="cth. Tajaan Program Vespa Day 2026"></div>
+              <div class="field"><label for="iv-program">Program / acara</label><input id="iv-program" maxlength="120" list="nv-programs"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="iv-due">Tarikh akhir bayaran</label><input id="iv-due" type="date"></div>
+              <div class="field"><label for="iv-ref">Rujukan (cth. no. surat)</label><input id="iv-ref" maxlength="60" placeholder="cth. VCM/2026/63(1)"></div>
+            </div>
+          </div>
+          <div class="form-section"><h3 class="h3">Butiran</h3>
+            <div class="ln-list" id="iv-items"></div>
+            <div class="form-actions" style="justify-content:space-between"><button type="button" class="btn btn--line btn--small" data-add-line="iv-items">+ Tambah baris</button><strong class="ln-sum" data-sum-for="iv-items">Jumlah: RM 0.00</strong></div>
+            <div class="field"><label for="iv-notes">Nota (pilihan)</label><input id="iv-notes" maxlength="300" placeholder="cth. Laporan perbelanjaan akan dikemukakan selepas program"></div>
+          </div>
+          <div id="iv-msg" class="notice" hidden aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="iv-save">Simpan invois</button>
+            <button class="btn btn--line" type="button" data-close="inv-dialog">Batal</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal modal--wide" id="res-dialog">
+      <div class="panel">
+        <h2>Resit baharu</h2>
+        <p>Untuk wang yang sudah diterima (cth. jualan merchandise). Resit untuk invois dijana sendiri apabila invois ditanda dibayar.</p>
+        <form id="res-form" class="form" novalidate>
+          <div class="form-section"><h3 class="h3">Diterima daripada</h3>
+            <div class="form-row">
+              <div class="field"><label for="rs-name">Nama <span class="req">*</span></label><input id="rs-name" maxlength="150" required></div>
+              <div class="field"><label for="rs-member">No. ahli (jika ahli)</label><input id="rs-member" maxlength="20" placeholder="cth. VCM-0489"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="rs-phone">No. telefon (WhatsApp)</label><input id="rs-phone" maxlength="25" inputmode="tel"></div>
+              <div class="field"><label for="rs-subject">Perkara</label><input id="rs-subject" maxlength="200" placeholder="cth. Pembelian merchandise kelab"></div>
+            </div>
+          </div>
+          <div class="form-section"><h3 class="h3">Butiran</h3>
+            <div class="ln-list" id="rs-items"></div>
+            <div class="form-actions" style="justify-content:space-between"><button type="button" class="btn btn--line btn--small" data-add-line="rs-items">+ Tambah baris</button><strong class="ln-sum" data-sum-for="rs-items">Jumlah: RM 0.00</strong></div>
+            <p class="hint muted" style="margin:0">Barang percuma: letak harga 0.</p>
+          </div>
+          <div class="form-section"><h3 class="h3">Bayaran</h3>
+            <div class="form-row">
+              <div class="field"><label for="rs-method">Kaedah</label><select id="rs-method"><option value="transfer">Pindahan bank</option><option value="cash">Tunai</option><option value="cheque">Cek</option><option value="fpx">FPX (dalam talian)</option></select></div>
+              <div class="field"><label for="rs-paid">Tarikh bayaran</label><input id="rs-paid" type="date"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="rs-ref">No. rujukan</label><input id="rs-ref" maxlength="60"></div>
+              <div class="field"><label for="rs-notes">Catatan</label><input id="rs-notes" maxlength="300"></div>
+            </div>
+          </div>
+          <div id="rs-msg" class="notice" hidden aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="rs-save">Simpan resit</button>
+            <button class="btn btn--line" type="button" data-close="res-dialog">Batal</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="paid-dialog">
+      <div class="panel">
+        <h2>Tandakan invois dibayar</h2>
+        <p id="pd-sub"></p>
+        <form id="paid-form" class="form" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="pd-date">Tarikh bayaran diterima</label><input id="pd-date" type="date" required></div>
+            <div class="field"><label for="pd-method">Kaedah</label><select id="pd-method"><option value="transfer">Pindahan bank</option><option value="cash">Tunai</option><option value="cheque">Cek</option><option value="fpx">FPX (dalam talian)</option></select></div>
+          </div>
+          <div class="field"><label for="pd-ref">No. rujukan bayaran</label><input id="pd-ref" maxlength="60"></div>
+          <label class="check doc-agree"><input type="checkbox" id="pd-receipt" checked> <span>Jana resit sekali (VCM-RES) untuk dihantar kepada pelanggan</span></label>
+          <div id="pd-msg" class="notice" hidden aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="pd-save">Simpan</button>
+            <button class="btn btn--line" type="button" data-close="paid-dialog">Batal</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
     <dialog class="modal modal--wide" id="doc-dialog">
       <div class="panel">
         <div id="dd-links" class="no-print"></div>
@@ -138,7 +242,8 @@
         <div id="dd-msg" class="notice no-print" hidden aria-live="polite" style="margin-top:12px"></div>
         <div class="form-actions no-print" style="margin-top:16px">
           <button class="btn" type="button" id="dd-print">Cetak / Simpan PDF</button>
-          <button class="btn btn--line editor-only" type="button" id="dd-cancel-doc">Batalkan baucar</button>
+          <button class="btn editor-only" type="button" id="dd-paid" hidden>Tandakan dibayar</button>
+          <button class="btn btn--line editor-only" type="button" id="dd-cancel-doc">Batalkan</button>
           <button class="btn btn--line" type="button" id="dd-close">Tutup</button>
         </div>
       </div>
@@ -190,7 +295,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=47"></script>
 <script src="../assets/js/main.js?v=62"></script>
-<script src="../assets/js/doc-render.js?v=1"></script>
-<script src="../assets/js/borang.js?v=1"></script>
+<script src="../assets/js/doc-render.js?v=2"></script>
+<script src="../assets/js/borang.js?v=2"></script>
 </body>
 </html>

@@ -406,5 +406,15 @@ AJK boleh isi **baucar bayaran** di `ahli/borang.html` (butang "Borang & Baucar"
 - Pautan ialah kunci: sesiapa yang memegangnya boleh menandatangani bagi pihak orang itu. Hantar terus kepada orang berkenaan sahaja.
 - Nama dan masa setiap tandatangan direkodkan. Baucar tidak boleh diubah selepas disimpan; jika tersilap, batalkan dan buat baharu.
 
+### Invois dan resit (fail 021)
+Jalankan `supabase/migrations/021_invoices_receipts.sql` selepas 020. Selamat dijalankan semula.
+
+- **Invois** (`VCM-INV-<tahun>-<nombor>`): butang **+ Invois**. Isi bill-to, perkara, butiran (kuantiti x harga seunit) dan tarikh akhir bayaran. Tiada tandatangan. Invois memaparkan maklumat akaun Maybank kelab dan "SST: Tiada".
+- **Pautan pelanggan:** setiap invois dan resit ada pautan `borang/lihat.html?code=...` untuk pelanggan lihat dan simpan PDF. Butang **WhatsApp** dan **Emel** menyediakan mesej siap.
+- **Tandakan dibayar:** buka invois, tekan **Tandakan dibayar**, isi tarikh, kaedah dan rujukan. Tandakan "Jana resit sekali" untuk terus mendapat resit `VCM-RES` bagi invois itu.
+- **Resit** (`VCM-RES-<tahun>-<nombor>`): butang **+ Resit** untuk wang yang diterima tanpa invois (cth. jualan merchandise). Barang percuma: harga 0.
+- **Penomboran 2026** bersambung dari dokumen kertas: VCM-INV-2026-001 (Clikcomm) dan VCM-RES-2026-001 sudah digunakan, jadi sistem mula dari 002.
+- Status invois: **Belum bayar**, **Lewat bayar** (selepas tarikh akhir), **Dibayar** atau **Dibatalkan**.
+
 ### Jenis borang lain kemudian
 Jadual `documents` dan `document_signers` dibina untuk borang lain juga (contoh: akuan terima elaun crew, surat lantikan vendor, tuntutan perbelanjaan). Tambah jenis baharu dalam `doc_prefix()` dan kekangan `documents_doc_type_check` dalam SQL, kemudian bina borangnya dalam `assets/js/borang.js` dan susun atur cetaknya dalam `assets/js/doc-render.js`.
