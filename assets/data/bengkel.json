@@ -32,7 +32,9 @@
       ],
       "phone": "012-275 3244",
       "whatsapp": true,
-      "types": []
+      "types": [
+        "klasik"
+      ]
     },
     {
       "name": "Bengkel Vespa AMVG @ Tajul",
