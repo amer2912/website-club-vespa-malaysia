@@ -819,6 +819,10 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .doc-box b { display: block; color: var(--navy); margin-bottom: 3px; }
 .doc-box--paid { background: #eefaf5; border-color: #b8ecd8; }
 .doc-box--paid b { color: #0c7a55; }
+.doc--agreement p { margin: 0 0 10px; line-height: 1.6; }
+.doc-h { font-size: .95rem; font-weight: 800; color: var(--navy); margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+.doc-endblock { break-inside: avoid; page-break-inside: avoid; }
+.doc-terms { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 8px; line-height: 1.6; text-align: justify; }
 .doc-note { font-size: .85rem; color: var(--ink-2); margin: 8px 0 0; }
 .doc-signform { margin-top: 20px; }
 .sig-pad { width: 100%; height: 180px; border: 2px dashed #b9c0c9; border-radius: 10px; background: #fcfcfd; touch-action: none; cursor: crosshair; }

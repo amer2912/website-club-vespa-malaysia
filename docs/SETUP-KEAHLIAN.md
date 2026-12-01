@@ -416,5 +416,26 @@ Jalankan `supabase/migrations/021_invoices_receipts.sql` selepas 020. Selamat di
 - **Penomboran 2026** bersambung dari dokumen kertas: VCM-INV-2026-001 (Clikcomm) dan VCM-RES-2026-001 sudah digunakan, jadi sistem mula dari 002.
 - Status invois: **Belum bayar**, **Lewat bayar** (selepas tarikh akhir), **Dibayar** atau **Dibatalkan**.
 
+### Perjanjian platform untuk penganjur luar (fail 022)
+Jalankan `supabase/migrations/022_agreements.sql` selepas 021. Selamat dijalankan semula.
+
+Untuk kelab atau syarikat lain yang mahu menjual tiket atau baju acara melalui laman web VCM. Klik **+ Perjanjian** dan isi:
+- maklumat penganjur dan wakilnya
+- butiran acara dan tempoh jualan
+- fi platform (lalai **RM1.00 setiap transaksi berjaya**, ditanggung penganjur)
+- tempoh bayaran kepada penganjur (lalai 7 hari bekerja selepas acara)
+- akaun bank penganjur
+
+Nombor `VCM-AGR-<tahun>-<nombor>` diberi automatik. Dua pautan tandatangan dijana, satu untuk **wakil penganjur** (dengan No. K/P) dan satu untuk **wakil VCM**. Status menjadi **Berkuat kuasa** selepas kedua-dua pihak menandatangani.
+
+Terma utama:
+- wang pembeli dikutip ke akaun VCM dan dibayar kepada penganjur selepas acara, tolak fi platform, caj gateway dan pemulangan wang
+- penganjur bertanggungjawab ke atas acara, barangan, penghantaran dan polisi pemulangan wang
+- data pembeli dilindungi di bawah PDPA 2010
+- nama dan logo VCM tidak boleh digunakan tanpa kebenaran
+- had tanggungan VCM ialah jumlah fi yang diterima
+
+Ruang **Syarat tambahan** boleh digunakan untuk projek perintis (cth. fi dikecualikan). Teks perjanjian ada dalam `assets/js/doc-render.js` (fungsi `agreement`). **Semak teks ini dengan peguam sebelum digunakan.**
+
 ### Jenis borang lain kemudian
 Jadual `documents` dan `document_signers` dibina untuk borang lain juga (contoh: akuan terima elaun crew, surat lantikan vendor, tuntutan perbelanjaan). Tambah jenis baharu dalam `doc_prefix()` dan kekangan `documents_doc_type_check` dalam SQL, kemudian bina borangnya dalam `assets/js/borang.js` dan susun atur cetaknya dalam `assets/js/doc-render.js`.

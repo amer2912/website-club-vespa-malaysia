@@ -60,7 +60,9 @@
   }
 
   const signersOf = (id) => signers.filter((s) => s.document_id === id);
-  const party = (d) => d.data?.payee_name || d.data?.bill_to_name || d.data?.received_from || "";
+  const party = (d) => d.data?.payee_name || d.data?.bill_to_name || d.data?.received_from || d.data?.organiser_name || "";
+  const SIGNED_TYPES = new Set(["payment_voucher", "agreement"]);
+  const ROLE = { checker: "Checker", recipient: "Penerima", organiser: "Penganjur", club: "VCM" };
   const viewUrl = (code) => new URL(`../borang/lihat.html?code=${code}`, location.href).href;
 
   function render() {
@@ -73,8 +75,8 @@
       const ss = signersOf(d.id);
       const signed = ss.filter((s) => s.signed_at).length;
       const [label, cls] = D.statusOf(d);
-      const progress = d.doc_type === "payment_voucher"
-        ? `${ss.map((s) => `<span title="${esc(s.label)}">${s.signed_at ? "✅" : "⏳"} ${esc(s.role === "checker" ? "Checker" : s.role === "recipient" ? "Penerima" : s.label)}</span>`).join("<br>")}<br><span class="muted">${signed}/${ss.length}</span>`
+      const progress = SIGNED_TYPES.has(d.doc_type)
+        ? `${ss.map((s) => `<span title="${esc(s.label)}">${s.signed_at ? "✅" : "⏳"} ${esc(ROLE[s.role] || s.label)}</span>`).join("<br>")}<br><span class="muted">${signed}/${ss.length}</span>`
         : d.doc_type === "invoice"
           ? (d.status === "completed" ? `Dibayar ${esc(D.fmtDate(d.data?.paid_on))}${d.data?.receipt_no ? `<br><span class="muted">${esc(d.data.receipt_no)}</span>` : ""}` : d.data?.due_on ? `Akhir: ${esc(D.fmtDate(d.data.due_on))}` : "—")
           : `${esc(D.METHOD[d.data?.method] || "")}${d.data?.invoice_no ? `<br><span class="muted">${esc(d.data.invoice_no)}</span>` : ""}`;
@@ -83,8 +85,8 @@
         <td>${esc(D.TYPE[d.doc_type] || d.doc_type)}</td>
         <td style="white-space:nowrap">${esc(D.fmtDate(d.created_at))}</td>
         <td>${esc(party(d))}</td>
-        <td>${esc([d.data?.program, d.data?.purpose || d.data?.subject].filter(Boolean).join(" · "))}</td>
-        <td class="num" style="text-align:right">RM ${D.money(d.total_cents)}</td>
+        <td>${esc([d.data?.program || d.data?.event_name, d.data?.purpose || d.data?.subject].filter(Boolean).join(" · "))}</td>
+        <td class="num" style="text-align:right">${d.doc_type === "agreement" ? `Fi RM${D.money(d.data?.fee_cents)}/transaksi` : `RM ${D.money(d.total_cents)}`}</td>
         <td>${progress}</td>
         <td><span class="pill ${cls}">${label}</span></td>
         <td><button class="btn btn--line btn--small" type="button" data-open="${d.id}">Buka</button></td>
@@ -289,12 +291,50 @@
     else openDoc(openId);
   });
 
+  // ---------- platform agreement (SQL 022) ----------
+  $("#bv-new-agr").addEventListener("click", () => {
+    $("#agr-form").reset(); note($("#ag-msg"), "");
+    $("#ag-fee").value = "1.00"; $("#ag-days").value = "7";
+    $("#ag-club").innerHTML = CHECKERS.slice(0, 2).map((c, i) => `<option value="${i}">${esc(c.title)}: ${esc(c.name)}</option>`).join("");
+    $("#agr-dialog").showModal();
+  });
+  $("#agr-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $("#ag-msg");
+    const org = $("#ag-org").value.trim(), rep = $("#ag-rep").value.trim(), ev = $("#ag-event").value.trim();
+    if (!org || !rep || !ev) { note(msg, "Isi nama penganjur, nama wakil dan nama acara.", "error"); return; }
+    const fee = cents($("#ag-fee").value || 0);
+    const days = Math.round(Number($("#ag-days").value));
+    if (!(fee >= 0) || fee > 99999) { note(msg, "Fi platform tidak sah.", "error"); return; }
+    if (!(days >= 1 && days <= 60)) { note(msg, "Tempoh pembayaran mesti 1 hingga 60 hari.", "error"); return; }
+    const club = CHECKERS[Number($("#ag-club").value)];
+    const data = {
+      organiser_name: org, organiser_reg: orNull($("#ag-reg").value), organiser_address: orNull($("#ag-address").value),
+      contact_phone: orNull($("#ag-phone").value), contact_email: orNull($("#ag-email").value),
+      event_name: ev, event_venue: orNull($("#ag-venue").value), event_date: orNull($("#ag-date").value), products: orNull($("#ag-products").value),
+      sales_start: orNull($("#ag-start").value), sales_end: orNull($("#ag-end").value), fee_cents: fee, payout_days: days,
+      payout_bank: orNull($("#ag-bank").value), payout_account: orNull($("#ag-account").value), payout_name: orNull($("#ag-accname").value),
+      special_terms: orNull($("#ag-special").value),
+    };
+    const signerList = [
+      { role: "organiser", label: `Bagi pihak Penganjur (${org})`, name: rep, title: orNull($("#ag-rep-title").value), phone: data.contact_phone },
+      { role: "club", label: "Bagi pihak Kelab Vespa Malaysia", name: club.name, title: club.title, phone: orNull($("#ag-club-phone").value) },
+    ];
+    const btn = $("#ag-save"); btn.disabled = true;
+    const { data: id, error } = await sb.rpc("admin_doc_create", { p_type: "agreement", p_title: `Perjanjian platform: ${ev}`.slice(0, 200), p_data: data, p_signers: signerList });
+    btn.disabled = false;
+    if (error) { note(msg, `Tidak berjaya disimpan: ${error.message}`, "error"); return; }
+    $("#agr-dialog").close();
+    await load();
+    openDoc(id, true);
+  });
+
   // ---------- open a document: links + print view ----------
   async function openDoc(id, fresh = false) {
     openId = id;
     const d = docs.find((x) => x.id === id);
     $("#dd-body").innerHTML = '<div class="center" style="padding:30px"><div class="spinner"></div></div>';
-    const freshMsg = d?.doc_type === "payment_voucher" ? "Baucar disimpan. Hantar pautan di bawah kepada setiap orang untuk ditandatangani."
+    const freshMsg = d?.doc_type === "agreement" ? "Perjanjian disimpan. Hantar pautan di bawah kepada wakil penganjur dan penandatangan VCM." : d?.doc_type === "payment_voucher" ? "Baucar disimpan. Hantar pautan di bawah kepada setiap orang untuk ditandatangani."
       : d?.doc_type === "invoice" ? "Invois disimpan. Hantar pautan di atas kepada pelanggan, atau cetak / simpan PDF." : "Resit disimpan. Hantar pautan di atas kepada pembayar.";
     note($("#dd-msg"), fresh ? freshMsg : "", "success");
     renderLinks(d);
@@ -308,7 +348,7 @@
 
   function renderLinks(d) {
     if (!d) { $("#dd-links").innerHTML = ""; return; }
-    if (d.doc_type !== "payment_voucher") {
+    if (!SIGNED_TYPES.has(d.doc_type)) {
       if (d.status === "cancelled" || !d.view_code) { $("#dd-links").innerHTML = ""; return; }
       const url = viewUrl(d.view_code);
       const who = party(d);
@@ -330,8 +370,10 @@
     $("#dd-links").innerHTML = d.status === "cancelled" ? "" : `<h3 class="h3" style="font-size:1.05rem;margin-bottom:10px">Pautan tandatangan</h3>
       <div class="sign-links">${ss.map((s) => {
         const url = signUrl(s.code);
-        const who = s.role === "checker" ? "Checker" : s.role === "recipient" ? "Penerima" : s.label;
-        const text = `Salam ${s.name || ""}. Ini pautan untuk ${s.role === "recipient" ? "akuan terima bayaran" : "semakan & kelulusan"} baucar ${d.doc_no} (RM ${D.money(d.total_cents)}) daripada Kelab Vespa Malaysia. Sila semak dan tandatangan di sini:\n${url}\n\nTerima kasih.`;
+        const who = ROLE[s.role] || s.label;
+        const text = d.doc_type === "agreement"
+          ? `Salam ${s.name || ""}. Ini pautan Perjanjian Penggunaan Platform ${d.doc_no} antara ${d.data?.organiser_name || "penganjur"} dan Kelab Vespa Malaysia untuk ${d.data?.event_name || "acara anda"}. Sila baca dan tandatangan di sini:\n${url}\n\nTerima kasih.`
+          : `Salam ${s.name || ""}. Ini pautan untuk ${s.role === "recipient" ? "akuan terima bayaran" : "semakan & kelulusan"} baucar ${d.doc_no} (RM ${D.money(d.total_cents)}) daripada Kelab Vespa Malaysia. Sila semak dan tandatangan di sini:\n${url}\n\nTerima kasih.`;
         const wa = `https://wa.me/${waNumber(s.phone)}?text=${encodeURIComponent(text)}`;
         return `<div class="sign-link">
           <div><strong>${esc(who)}</strong>: ${esc(s.name || "")} ${s.signed_at ? `<span class="pill pill--active">Sudah tandatangan</span>` : `<span class="pill pill--pending">Belum</span>`}</div>
@@ -368,7 +410,7 @@
   $("#bv-status").addEventListener("change", render);
   $("#bv-type").addEventListener("change", render);
   // Refresh signatures when the AJK comes back to the tab (e.g. after sending WhatsApp links).
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("#bv-main").hidden && !$("#new-dialog").open && !$("#inv-dialog").open && !$("#res-dialog").open && !$("#paid-dialog").open) load().then(() => { if ($("#doc-dialog").open && openId) openDoc(openId); }); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("#bv-main").hidden && !$("#new-dialog").open && !$("#inv-dialog").open && !$("#res-dialog").open && !$("#agr-dialog").open && !$("#paid-dialog").open) load().then(() => { if ($("#doc-dialog").open && openId) openDoc(openId); }); });
 
   init();
 })();
