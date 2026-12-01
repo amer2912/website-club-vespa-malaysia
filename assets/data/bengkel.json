@@ -154,6 +154,19 @@
       "types": [
         "moden"
       ]
+    },
+    {
+      "name": "Ria Motor",
+      "state": "Johor",
+      "area": "Kluang",
+      "address": "No. 144, Jalan Cekal 14, Taman Sri Lambak, 86000 Kluang, Johor",
+      "hours": [
+        "Sunday – Friday: 6:00 pm – 4:00 am",
+        "Saturday: closed · Sabtu: tutup"
+      ],
+      "phone": "Along: 011-2782 9327; Angah: 011-2782 9318",
+      "whatsapp": true,
+      "types": []
     }
   ]
 }
