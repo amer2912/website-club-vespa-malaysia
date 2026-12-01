@@ -69,6 +69,20 @@ def phone_digits(p):
     return d
 
 
+def phones_of(w):
+    """'Amir: 012-345 6789; Haikal: 016-920 8820' (or a plain number) -> [(label, number)].
+    The first number is the main one (Call / WhatsApp buttons)."""
+    out = []
+    for part in re.split(r"[;\n]", str(w.get("phone", ""))):
+        part = part.strip()
+        if not part:
+            continue
+        label, _, num = part.rpartition(":") if ":" in part else ("", "", part)
+        if len(re.sub(r"\D", "", num)) >= 8:
+            out.append((label.strip(), num.strip()))
+    return out
+
+
 def card(w):
     name = w["name"].strip()
     state = NAMES[w["_state"]]
@@ -76,7 +90,8 @@ def card(w):
     addr = w.get("address", "").strip()
     hours = w.get("hours", "")
     hours = hours if isinstance(hours, list) else [h.strip() for h in re.split(r"\n|;", str(hours)) if h.strip()]
-    phone = w.get("phone", "").strip()
+    phones = phones_of(w)
+    phone = phones[0][1] if phones else ""
     types = [t for t in ("moden", "klasik") if t in [x.lower() for x in w.get("types", [])]]
     tags = "".join(f'<span class="wk-tag wk-tag--{t}">{"Modern · Moden" if t == "moden" else "Classic · Klasik"}</span>' for t in types)
     rows = []
@@ -84,15 +99,17 @@ def card(w):
         rows.append(f'<div><dt>Address · Alamat</dt><dd>{e(addr)}</dd></div>')
     if hours:
         rows.append(f'<div><dt>Hours · Waktu operasi</dt><dd>{"<br>".join(e(h) for h in hours)}</dd></div>')
-    if phone:
-        rows.append(f'<div><dt>Phone · Telefon</dt><dd><a href="tel:+{phone_digits(phone)}">{e(phone)}</a></dd></div>')
+    if phones:
+        lines = "<br>".join(f'{e(lb) + " · " if lb else ""}<a href="tel:+{phone_digits(n)}">{e(n)}</a>' for lb, n in phones)
+        rows.append(f'<div><dt>Phone · Telefon</dt><dd>{lines}</dd></div>')
     if w.get("services"):
         rows.append(f'<div><dt>Services · Servis</dt><dd>{e(w["services"])}</dd></div>')
     q = urllib.parse.quote(f"{name}, {addr}" if addr else f"{name}, {area}, {state}")
     maps = w.get("maps") or f"https://www.google.com/maps/search/?api=1&query={q}"
     acts = []
     if phone:
-        acts.append(f'<a class="btn btn--small" href="tel:+{phone_digits(phone)}">Call</a>')
+        who = f" {e(phones[0][0])}" if phones[0][0] and len(phones) > 1 else ""
+        acts.append(f'<a class="btn btn--small" href="tel:+{phone_digits(phone)}">Call{who}</a>')
         if w.get("whatsapp", True):
             acts.append(f'<a class="btn btn--small btn--line" href="https://wa.me/{phone_digits(phone)}" target="_blank" rel="noopener">WhatsApp</a>')
     acts.append(f'<a class="btn btn--small btn--line" href="{e(maps)}" target="_blank" rel="noopener">Google Maps</a>')
@@ -135,7 +152,7 @@ def build(workshops):
                  if workshops and empty_states else "")
     intro = "" if workshops else '<div class="notice notice--info" data-compiling>The list is being compiled. Check back soon, or suggest a workshop below. · Senarai sedang disusun.</div>'
     # Structured data so Google can show the workshops in search.
-    ld = [{"@type": "AutoRepair", "name": w["name"], "telephone": w.get("phone") or None,
+    ld = [{"@type": "AutoRepair", "name": w["name"], "telephone": (phones_of(w) or [("", None)])[0][1],
            "address": {"@type": "PostalAddress", "streetAddress": w.get("address") or None, "addressLocality": w.get("area") or None,
                        "addressRegion": NAMES[w["_state"]], "addressCountry": "MY"}} for w in workshops]
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False).replace("</", "<\\/")
