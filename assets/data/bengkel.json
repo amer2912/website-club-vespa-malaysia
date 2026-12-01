@@ -16,6 +16,103 @@
       "types": ["moden", "klasik"],
       "services": "Regular servicing, restoration, spare parts · Servis berkala, restorasi, alat ganti",
       "social": "https://www.facebook.com/vespacentretamandanaukota"
+    },
+    {
+      "name": "Sentul Scooter Service (SSS)",
+      "state": "Kuala Lumpur",
+      "area": "Sentul",
+      "address": "29A, Lorong Sentul Kecil, Off Jalan Sentul, 51100 Kuala Lumpur",
+      "hours": [
+        "Monday – Friday: 3:30 pm – 2:00 am",
+        "Saturday: closed · Sabtu: tutup",
+        "Sunday: 9:30 am – 1:00 am"
+      ],
+      "phone": "012-275 3244",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "Bengkel Vespa AMVG @ Tajul",
+      "state": "Kuala Lumpur",
+      "area": "Taman Ayer Panas, Setapak",
+      "address": "Jalan Ayer Masin, Taman Ayer Panas, 53200 Kuala Lumpur",
+      "hours": [
+        "Monday – Thursday & Saturday: 5:00 pm – 2:00 am",
+        "Friday: 5:00 pm – 12:00 am",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "017-206 5703",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "AL Tuning Garage",
+      "state": "Selangor",
+      "area": "Ampang",
+      "address": "Lot 1941, Lorong Permai 29, Kg Tasik Permai, 68000 Ampang, Selangor",
+      "hours": ["Monday – Friday: 10:00 am – 7:00 pm"],
+      "phone": "012-382 1570",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "Den Gemok Vespa Touring",
+      "state": "Selangor",
+      "area": "Banting",
+      "address": "No. 3, Kedai MPKL, Taman Seri Cheding, 42700 Banting, Selangor",
+      "hours": [
+        "Monday – Friday: 2:00 pm – 2:00 am",
+        "Saturday & Sunday: by appointment only, no walk-in · Sabtu & Ahad: temu janji sahaja"
+      ],
+      "phone": "017-604 9460",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "R&F Vespa Garage",
+      "state": "Johor",
+      "area": "Stulang Baru, Johor Bahru",
+      "address": "No. 2, Jalan Sebulong, Stulang Baru, Kg Melayu Majidee, 81100 Johor Bahru, Johor",
+      "hours": ["Monday – Saturday: 10:30 am – 8:30 pm"],
+      "phone": "016-766 5722",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "Addypant",
+      "state": "Johor",
+      "area": "Pandan, Johor Bahru",
+      "address": "No. 85, Jalan Waja 4, Taman Perindustrian Pandan, 81100 Johor Bahru, Johor",
+      "hours": ["Daily: 4:00 pm – 3:00 am · Setiap hari"],
+      "phone": "011-2696 6983",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "Advance Racer Accessories",
+      "state": "Perak",
+      "area": "Kuala Kangsar",
+      "address": "No. 35, Jalan Bukit Kerajaan, Bukit Kerajaan, 33000 Kuala Kangsar, Perak",
+      "hours": [
+        "Monday – Saturday: 9:00 am – 6:00 pm",
+        "Sunday: closed · Ahad: cuti"
+      ],
+      "phone": "012-439 7282",
+      "whatsapp": true,
+      "types": []
+    },
+    {
+      "name": "Sufi Vespa Garage",
+      "state": "Kelantan",
+      "area": "Kota Bharu (opposite SK Tiong)",
+      "address": "Lot 4327A, Jalan Kubang Kacang, 16010 Kota Bharu, Kelantan",
+      "hours": [
+        "Saturday – Thursday: 10:00 am – 5:00 pm",
+        "Friday: closed · Jumaat: tutup"
+      ],
+      "phone": "014-507 5383",
+      "whatsapp": true,
+      "types": []
     }
   ]
 }

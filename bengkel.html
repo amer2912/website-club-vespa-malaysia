@@ -60,21 +60,21 @@
     <div class="wk-controls">
       <div class="field wk-search"><label for="wk-q">Search · Cari</label><input id="wk-q" type="search" autocomplete="off" placeholder="Name, town or service · Nama, bandar"></div>
       <div class="wk-chips" role="group" aria-label="State · Negeri">
-        <button type="button" class="wk-chip" data-state="all" aria-pressed="true">All states · Semua <span>1</span></button>
-        <button type="button" class="wk-chip is-empty" data-state="johor" aria-pressed="false">Johor <span>0</span></button>
+        <button type="button" class="wk-chip" data-state="all" aria-pressed="true">All states · Semua <span>9</span></button>
+        <button type="button" class="wk-chip" data-state="johor" aria-pressed="false">Johor <span>2</span></button>
         <button type="button" class="wk-chip is-empty" data-state="kedah" aria-pressed="false">Kedah <span>0</span></button>
-        <button type="button" class="wk-chip is-empty" data-state="kelantan" aria-pressed="false">Kelantan <span>0</span></button>
+        <button type="button" class="wk-chip" data-state="kelantan" aria-pressed="false">Kelantan <span>1</span></button>
         <button type="button" class="wk-chip is-empty" data-state="melaka" aria-pressed="false">Melaka <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="negeri-sembilan" aria-pressed="false">Negeri Sembilan <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="pahang" aria-pressed="false">Pahang <span>0</span></button>
-        <button type="button" class="wk-chip is-empty" data-state="perak" aria-pressed="false">Perak <span>0</span></button>
+        <button type="button" class="wk-chip" data-state="perak" aria-pressed="false">Perak <span>1</span></button>
         <button type="button" class="wk-chip is-empty" data-state="perlis" aria-pressed="false">Perlis <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="pulau-pinang" aria-pressed="false">Pulau Pinang <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="sabah" aria-pressed="false">Sabah <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="sarawak" aria-pressed="false">Sarawak <span>0</span></button>
-        <button type="button" class="wk-chip is-empty" data-state="selangor" aria-pressed="false">Selangor <span>0</span></button>
+        <button type="button" class="wk-chip" data-state="selangor" aria-pressed="false">Selangor <span>2</span></button>
         <button type="button" class="wk-chip is-empty" data-state="terengganu" aria-pressed="false">Terengganu <span>0</span></button>
-        <button type="button" class="wk-chip" data-state="kuala-lumpur" aria-pressed="false">W.P. Kuala Lumpur <span>1</span></button>
+        <button type="button" class="wk-chip" data-state="kuala-lumpur" aria-pressed="false">W.P. Kuala Lumpur <span>3</span></button>
         <button type="button" class="wk-chip is-empty" data-state="labuan" aria-pressed="false">W.P. Labuan <span>0</span></button>
         <button type="button" class="wk-chip is-empty" data-state="putrajaya" aria-pressed="false">W.P. Putrajaya <span>0</span></button>
       </div>
@@ -82,17 +82,37 @@
     
     <p class="muted wk-count" data-count aria-live="polite"></p>
     <div class="wk-list">
-      <section class="wk-state wk-state--empty" id="johor" data-state="johor" hidden>
-        <h2 class="wk-state__title">Johor</h2>
-        <p class="muted">No workshops listed in Johor yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Johor.</p>
+      <section class="wk-state" id="johor" data-state="johor">
+        <h2 class="wk-state__title">Johor <span>2 workshops</span></h2>
+        <div class="wk-grid">
+        <article class="wk-card" data-search="addypant pandan, johor bahru no. 85, jalan waja 4, taman perindustrian pandan, 81100 johor bahru, johor johor  ">
+          <div class="wk-card__head"><h3>Addypant</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Pandan, Johor Bahru, Johor</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>No. 85, Jalan Waja 4, Taman Perindustrian Pandan, 81100 Johor Bahru, Johor</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Daily: 4:00 pm – 3:00 am · Setiap hari</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+601126966983">011-2696 6983</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+601126966983">Call</a><a class="btn btn--small btn--line" href="https://wa.me/601126966983" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Addypant%2C%20No.%2085%2C%20Jalan%20Waja%204%2C%20Taman%20Perindustrian%20Pandan%2C%2081100%20Johor%20Bahru%2C%20Johor" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=No.%2085%2C%20Jalan%20Waja%204%2C%20Taman%20Perindustrian%20Pandan%2C%2081100%20Johor%20Bahru%2C%20Johor&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        <article class="wk-card" data-search="r&amp;f vespa garage stulang baru, johor bahru no. 2, jalan sebulong, stulang baru, kg melayu majidee, 81100 johor bahru, johor johor  ">
+          <div class="wk-card__head"><h3>R&amp;F Vespa Garage</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Stulang Baru, Johor Bahru, Johor</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>No. 2, Jalan Sebulong, Stulang Baru, Kg Melayu Majidee, 81100 Johor Bahru, Johor</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Saturday: 10:30 am – 8:30 pm</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60167665722">016-766 5722</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60167665722">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60167665722" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=R%26F%20Vespa%20Garage%2C%20No.%202%2C%20Jalan%20Sebulong%2C%20Stulang%20Baru%2C%20Kg%20Melayu%20Majidee%2C%2081100%20Johor%20Bahru%2C%20Johor" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=No.%202%2C%20Jalan%20Sebulong%2C%20Stulang%20Baru%2C%20Kg%20Melayu%20Majidee%2C%2081100%20Johor%20Bahru%2C%20Johor&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        </div>
       </section>
       <section class="wk-state wk-state--empty" id="kedah" data-state="kedah" hidden>
         <h2 class="wk-state__title">Kedah</h2>
         <p class="muted">No workshops listed in Kedah yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Kedah.</p>
       </section>
-      <section class="wk-state wk-state--empty" id="kelantan" data-state="kelantan" hidden>
-        <h2 class="wk-state__title">Kelantan</h2>
-        <p class="muted">No workshops listed in Kelantan yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Kelantan.</p>
+      <section class="wk-state" id="kelantan" data-state="kelantan">
+        <h2 class="wk-state__title">Kelantan <span>1 workshop</span></h2>
+        <div class="wk-grid">
+        <article class="wk-card" data-search="sufi vespa garage kota bharu (opposite sk tiong) lot 4327a, jalan kubang kacang, 16010 kota bharu, kelantan kelantan  ">
+          <div class="wk-card__head"><h3>Sufi Vespa Garage</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Kota Bharu (opposite SK Tiong), Kelantan</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>Lot 4327A, Jalan Kubang Kacang, 16010 Kota Bharu, Kelantan</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Saturday – Thursday: 10:00 am – 5:00 pm<br>Friday: closed · Jumaat: tutup</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60145075383">014-507 5383</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60145075383">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60145075383" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Sufi%20Vespa%20Garage%2C%20Lot%204327A%2C%20Jalan%20Kubang%20Kacang%2C%2016010%20Kota%20Bharu%2C%20Kelantan" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=Lot%204327A%2C%20Jalan%20Kubang%20Kacang%2C%2016010%20Kota%20Bharu%2C%20Kelantan&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        </div>
       </section>
       <section class="wk-state wk-state--empty" id="melaka" data-state="melaka" hidden>
         <h2 class="wk-state__title">Melaka</h2>
@@ -106,9 +126,16 @@
         <h2 class="wk-state__title">Pahang</h2>
         <p class="muted">No workshops listed in Pahang yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Pahang.</p>
       </section>
-      <section class="wk-state wk-state--empty" id="perak" data-state="perak" hidden>
-        <h2 class="wk-state__title">Perak</h2>
-        <p class="muted">No workshops listed in Perak yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Perak.</p>
+      <section class="wk-state" id="perak" data-state="perak">
+        <h2 class="wk-state__title">Perak <span>1 workshop</span></h2>
+        <div class="wk-grid">
+        <article class="wk-card" data-search="advance racer accessories kuala kangsar no. 35, jalan bukit kerajaan, bukit kerajaan, 33000 kuala kangsar, perak perak  ">
+          <div class="wk-card__head"><h3>Advance Racer Accessories</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Kuala Kangsar, Perak</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>No. 35, Jalan Bukit Kerajaan, Bukit Kerajaan, 33000 Kuala Kangsar, Perak</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Saturday: 9:00 am – 6:00 pm<br>Sunday: closed · Ahad: cuti</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60124397282">012-439 7282</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60124397282">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60124397282" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Advance%20Racer%20Accessories%2C%20No.%2035%2C%20Jalan%20Bukit%20Kerajaan%2C%20Bukit%20Kerajaan%2C%2033000%20Kuala%20Kangsar%2C%20Perak" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=No.%2035%2C%20Jalan%20Bukit%20Kerajaan%2C%20Bukit%20Kerajaan%2C%2033000%20Kuala%20Kangsar%2C%20Perak&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        </div>
       </section>
       <section class="wk-state wk-state--empty" id="perlis" data-state="perlis" hidden>
         <h2 class="wk-state__title">Perlis</h2>
@@ -126,17 +153,42 @@
         <h2 class="wk-state__title">Sarawak</h2>
         <p class="muted">No workshops listed in Sarawak yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Sarawak.</p>
       </section>
-      <section class="wk-state wk-state--empty" id="selangor" data-state="selangor" hidden>
-        <h2 class="wk-state__title">Selangor</h2>
-        <p class="muted">No workshops listed in Selangor yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Selangor.</p>
+      <section class="wk-state" id="selangor" data-state="selangor">
+        <h2 class="wk-state__title">Selangor <span>2 workshops</span></h2>
+        <div class="wk-grid">
+        <article class="wk-card" data-search="al tuning garage ampang lot 1941, lorong permai 29, kg tasik permai, 68000 ampang, selangor selangor  ">
+          <div class="wk-card__head"><h3>AL Tuning Garage</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Ampang, Selangor</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>Lot 1941, Lorong Permai 29, Kg Tasik Permai, 68000 Ampang, Selangor</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Friday: 10:00 am – 7:00 pm</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60123821570">012-382 1570</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60123821570">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60123821570" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=AL%20Tuning%20Garage%2C%20Lot%201941%2C%20Lorong%20Permai%2029%2C%20Kg%20Tasik%20Permai%2C%2068000%20Ampang%2C%20Selangor" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=Lot%201941%2C%20Lorong%20Permai%2029%2C%20Kg%20Tasik%20Permai%2C%2068000%20Ampang%2C%20Selangor&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        <article class="wk-card" data-search="den gemok vespa touring banting no. 3, kedai mpkl, taman seri cheding, 42700 banting, selangor selangor  ">
+          <div class="wk-card__head"><h3>Den Gemok Vespa Touring</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Banting, Selangor</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>No. 3, Kedai MPKL, Taman Seri Cheding, 42700 Banting, Selangor</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Friday: 2:00 pm – 2:00 am<br>Saturday &amp; Sunday: by appointment only, no walk-in · Sabtu &amp; Ahad: temu janji sahaja</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60176049460">017-604 9460</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60176049460">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60176049460" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Den%20Gemok%20Vespa%20Touring%2C%20No.%203%2C%20Kedai%20MPKL%2C%20Taman%20Seri%20Cheding%2C%2042700%20Banting%2C%20Selangor" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=No.%203%2C%20Kedai%20MPKL%2C%20Taman%20Seri%20Cheding%2C%2042700%20Banting%2C%20Selangor&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        </div>
       </section>
       <section class="wk-state wk-state--empty" id="terengganu" data-state="terengganu" hidden>
         <h2 class="wk-state__title">Terengganu</h2>
         <p class="muted">No workshops listed in Terengganu yet. Know a good one? <a href="#cadang">Suggest a workshop</a>. · Belum ada bengkel disenaraikan di Terengganu.</p>
       </section>
       <section class="wk-state" id="kuala-lumpur" data-state="kuala-lumpur">
-        <h2 class="wk-state__title">W.P. Kuala Lumpur <span>1 workshop</span></h2>
+        <h2 class="wk-state__title">W.P. Kuala Lumpur <span>3 workshops</span></h2>
         <div class="wk-grid">
+        <article class="wk-card" data-search="sentul scooter service (sss) sentul 29a, lorong sentul kecil, off jalan sentul, 51100 kuala lumpur w.p. kuala lumpur  ">
+          <div class="wk-card__head"><h3>Sentul Scooter Service (SSS)</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Sentul, W.P. Kuala Lumpur</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>29A, Lorong Sentul Kecil, Off Jalan Sentul, 51100 Kuala Lumpur</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Friday: 3:30 pm – 2:00 am<br>Saturday: closed · Sabtu: tutup<br>Sunday: 9:30 am – 1:00 am</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60122753244">012-275 3244</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60122753244">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60122753244" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Sentul%20Scooter%20Service%20%28SSS%29%2C%2029A%2C%20Lorong%20Sentul%20Kecil%2C%20Off%20Jalan%20Sentul%2C%2051100%20Kuala%20Lumpur" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=29A%2C%20Lorong%20Sentul%20Kecil%2C%20Off%20Jalan%20Sentul%2C%2051100%20Kuala%20Lumpur&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
+        <article class="wk-card" data-search="bengkel vespa amvg @ tajul taman ayer panas, setapak jalan ayer masin, taman ayer panas, 53200 kuala lumpur w.p. kuala lumpur  ">
+          <div class="wk-card__head"><h3>Bengkel Vespa AMVG @ Tajul</h3><div class="wk-tags"></div></div>
+          <p class="wk-area">Taman Ayer Panas, Setapak, W.P. Kuala Lumpur</p>
+          <dl class="wk-info"><div><dt>Address · Alamat</dt><dd>Jalan Ayer Masin, Taman Ayer Panas, 53200 Kuala Lumpur</dd></div><div><dt>Hours · Waktu operasi</dt><dd>Monday – Thursday &amp; Saturday: 5:00 pm – 2:00 am<br>Friday: 5:00 pm – 12:00 am<br>Sunday: closed · Ahad: tutup</dd></div><div><dt>Phone · Telefon</dt><dd><a href="tel:+60172065703">017-206 5703</a></dd></div></dl>
+          <div class="wk-actions"><a class="btn btn--small" href="tel:+60172065703">Call</a><a class="btn btn--small btn--line" href="https://wa.me/60172065703" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn--small btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Bengkel%20Vespa%20AMVG%20%40%20Tajul%2C%20Jalan%20Ayer%20Masin%2C%20Taman%20Ayer%20Panas%2C%2053200%20Kuala%20Lumpur" target="_blank" rel="noopener">Google Maps</a><a class="btn btn--small btn--line" href="https://waze.com/ul?q=Jalan%20Ayer%20Masin%2C%20Taman%20Ayer%20Panas%2C%2053200%20Kuala%20Lumpur&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        </article>
         <article class="wk-card" data-search="vespa empire enterprise taman danau kota no. 40, jalan 8/23e, taman danau kota, 53300 kuala lumpur w.p. kuala lumpur regular servicing, restoration, spare parts · servis berkala, restorasi, alat ganti moden klasik">
           <div class="wk-card__head"><h3>Vespa Empire Enterprise</h3><div class="wk-tags"><span class="wk-tag wk-tag--moden">Modern · Moden</span><span class="wk-tag wk-tag--klasik">Classic · Klasik</span></div></div>
           <p class="wk-area">Taman Danau Kota, W.P. Kuala Lumpur</p>
@@ -155,8 +207,8 @@
       </section>
     </div>
     <p class="muted wk-nomatch" data-nomatch hidden>No workshops match your search. · Tiada bengkel sepadan.</p>
-    <p class="muted wk-none" data-none>No listings yet · Belum ada senarai: Johor, Kedah, Kelantan, Melaka, Negeri Sembilan, Pahang, Perak, Perlis, Pulau Pinang, Sabah, Sarawak, Selangor, Terengganu, W.P. Labuan, W.P. Putrajaya.</p>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutoRepair", "name": "Vespa Empire Enterprise", "telephone": "+60 13-310 1135", "address": {"@type": "PostalAddress", "streetAddress": "No. 40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur", "addressLocality": "Taman Danau Kota", "addressRegion": "W.P. Kuala Lumpur", "addressCountry": "MY"}}]}</script>
+    <p class="muted wk-none" data-none>No listings yet · Belum ada senarai: Kedah, Melaka, Negeri Sembilan, Pahang, Perlis, Pulau Pinang, Sabah, Sarawak, Terengganu, W.P. Labuan, W.P. Putrajaya.</p>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutoRepair", "name": "Vespa Empire Enterprise", "telephone": "+60 13-310 1135", "address": {"@type": "PostalAddress", "streetAddress": "No. 40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur", "addressLocality": "Taman Danau Kota", "addressRegion": "W.P. Kuala Lumpur", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "Sentul Scooter Service (SSS)", "telephone": "012-275 3244", "address": {"@type": "PostalAddress", "streetAddress": "29A, Lorong Sentul Kecil, Off Jalan Sentul, 51100 Kuala Lumpur", "addressLocality": "Sentul", "addressRegion": "W.P. Kuala Lumpur", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "Bengkel Vespa AMVG @ Tajul", "telephone": "017-206 5703", "address": {"@type": "PostalAddress", "streetAddress": "Jalan Ayer Masin, Taman Ayer Panas, 53200 Kuala Lumpur", "addressLocality": "Taman Ayer Panas, Setapak", "addressRegion": "W.P. Kuala Lumpur", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "AL Tuning Garage", "telephone": "012-382 1570", "address": {"@type": "PostalAddress", "streetAddress": "Lot 1941, Lorong Permai 29, Kg Tasik Permai, 68000 Ampang, Selangor", "addressLocality": "Ampang", "addressRegion": "Selangor", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "Den Gemok Vespa Touring", "telephone": "017-604 9460", "address": {"@type": "PostalAddress", "streetAddress": "No. 3, Kedai MPKL, Taman Seri Cheding, 42700 Banting, Selangor", "addressLocality": "Banting", "addressRegion": "Selangor", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "R&F Vespa Garage", "telephone": "016-766 5722", "address": {"@type": "PostalAddress", "streetAddress": "No. 2, Jalan Sebulong, Stulang Baru, Kg Melayu Majidee, 81100 Johor Bahru, Johor", "addressLocality": "Stulang Baru, Johor Bahru", "addressRegion": "Johor", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "Addypant", "telephone": "011-2696 6983", "address": {"@type": "PostalAddress", "streetAddress": "No. 85, Jalan Waja 4, Taman Perindustrian Pandan, 81100 Johor Bahru, Johor", "addressLocality": "Pandan, Johor Bahru", "addressRegion": "Johor", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "Advance Racer Accessories", "telephone": "012-439 7282", "address": {"@type": "PostalAddress", "streetAddress": "No. 35, Jalan Bukit Kerajaan, Bukit Kerajaan, 33000 Kuala Kangsar, Perak", "addressLocality": "Kuala Kangsar", "addressRegion": "Perak", "addressCountry": "MY"}}, {"@type": "AutoRepair", "name": "Sufi Vespa Garage", "telephone": "014-507 5383", "address": {"@type": "PostalAddress", "streetAddress": "Lot 4327A, Jalan Kubang Kacang, 16010 Kota Bharu, Kelantan", "addressLocality": "Kota Bharu (opposite SK Tiong)", "addressRegion": "Kelantan", "addressCountry": "MY"}}]}</script>
     <!-- BENGKEL:END -->
   </div>
 </section>
