@@ -13,7 +13,10 @@
       ],
       "phone": "Amir: +60 13-310 1135; Haikal: +60 16-920 8820",
       "whatsapp": true,
-      "types": ["moden", "klasik"],
+      "types": [
+        "moden",
+        "klasik"
+      ],
       "services": "Regular servicing, restoration, spare parts · Servis berkala, restorasi, alat ganti",
       "social": "https://www.facebook.com/vespacentretamandanaukota"
     },
@@ -50,7 +53,9 @@
       "state": "Selangor",
       "area": "Ampang",
       "address": "Lot 1941, Lorong Permai 29, Kg Tasik Permai, 68000 Ampang, Selangor",
-      "hours": ["Monday – Friday: 10:00 am – 7:00 pm"],
+      "hours": [
+        "Monday – Friday: 10:00 am – 7:00 pm"
+      ],
       "phone": "012-382 1570",
       "whatsapp": true,
       "types": []
@@ -73,17 +78,25 @@
       "state": "Johor",
       "area": "Stulang Baru, Johor Bahru",
       "address": "No. 2, Jalan Sebulong, Stulang Baru, Kg Melayu Majidee, 81100 Johor Bahru, Johor",
-      "hours": ["Monday – Saturday: 10:30 am – 8:30 pm"],
+      "hours": [
+        "Monday – Saturday: 10:30 am – 8:30 pm"
+      ],
       "phone": "016-766 5722",
       "whatsapp": true,
-      "types": []
+      "types": [
+        "klasik"
+      ],
+      "services": "Classic Vespa only · Vespa klasik sahaja. Listed on Google Maps as Haji Rahim Vespa (the same workshop, now run by his son).",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Haji%20Rahim%20Vespa%2C%20Jalan%20Sebulong%2C%20Stulang%20Baru%2C%20Johor%20Bahru"
     },
     {
       "name": "Addypant",
       "state": "Johor",
       "area": "Pandan, Johor Bahru",
       "address": "No. 85, Jalan Waja 4, Taman Perindustrian Pandan, 81100 Johor Bahru, Johor",
-      "hours": ["Daily: 4:00 pm – 3:00 am · Setiap hari"],
+      "hours": [
+        "Daily: 4:00 pm – 3:00 am · Setiap hari"
+      ],
       "phone": "011-2696 6983",
       "whatsapp": true,
       "types": []
