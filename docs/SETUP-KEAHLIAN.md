@@ -445,7 +445,7 @@ Versi dalam talian bagi **Lampiran C, Jadual Pertama (Peraturan-Peraturan Kopera
 
 1. **SQL Editor:** jalankan `supabase/migrations/023_coop_applicants.sql` (perlu fail 007). Selamat dijalankan semula.
 2. Kongsi pautan **vespaclubmalaysia.com/borang/koperasi.html**. Butang **Salin pautan borang** ada di halaman AJK.
-3. Pemohon isi nama penuh, No. K/P, pekerjaan, alamat rumah, telefon, emel (pilihan) dan no. ahli VCM (pilihan), lukis tandatangan, dan tandakan persetujuan. Umur dikira sendiri daripada No. K/P.
+3. Pemohon isi nama penuh, No. K/P, pekerjaan, alamat rumah, telefon dan emel (pilihan), lukis tandatangan, dan tandakan persetujuan. Umur dikira sendiri daripada No. K/P.
 4. AJK buka **Borang & Baucar → Pemohon Koperasi** (`ahli/koperasi.html`) untuk melihat senarai, **Export Excel (CSV)**, atau **Cetak Jadual Pertama**. Cetakan ikut susun atur borang rasmi: A4 melintang, 10 pemohon setiap muka surat, berserta tandatangan. Isi nama dan alamat berdaftar koperasi di atas senarai sebelum mencetak.
 
 Peraturan pangkalan data:

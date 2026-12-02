@@ -50,7 +50,7 @@
     const btn = $("#kp-submit"); btn.disabled = true; btn.textContent = "Menghantar…";
     const { data, error } = await sb.rpc("coop_apply", { p: {
       full_name: v("#kp-name"), nric: v("#kp-ic"), occupation: v("#kp-job"), address: v("#kp-address"),
-      phone: v("#kp-phone"), email: v("#kp-email"), member_no: v("#kp-member"), signature: sig, consent: true,
+      phone: v("#kp-phone"), email: v("#kp-email"), signature: sig, consent: true,
     } });
     btn.disabled = false; btn.textContent = "Hantar";
     if (error) {
