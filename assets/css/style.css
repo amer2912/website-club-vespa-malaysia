@@ -883,6 +883,12 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .wk-disclaimer { font-size: .85rem; line-height: 1.6; margin: 0; }
 @media (max-width: 820px) { .wk-suggest { grid-template-columns: 1fr; } }
 
+.coop-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.coop-brand img { width: 96px; height: 96px; flex: none; }
+.coop-brand div { display: grid; gap: 2px; font-size: .88rem; }
+.coop-brand strong { font-size: 1.05rem; }
+.coop-brand--small img { width: 56px; height: 56px; }
+.coop-brand--small { margin-bottom: 10px; }
 /* cooperative applicants: Jadual Pertama print layout (ahli/koperasi.html) */
 .j1 { font-family: "Times New Roman", Times, serif; font-size: 9.5pt; color: #000; break-after: page; page-break-after: always; }
 .j1:last-child { break-after: auto; page-break-after: auto; }
