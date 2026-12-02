@@ -882,3 +882,20 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .wk-suggest { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: end; }
 .wk-disclaimer { font-size: .85rem; line-height: 1.6; margin: 0; }
 @media (max-width: 820px) { .wk-suggest { grid-template-columns: 1fr; } }
+
+/* cooperative applicants: Jadual Pertama print layout (ahli/koperasi.html) */
+.j1 { font-family: "Times New Roman", Times, serif; font-size: 9.5pt; color: #000; break-after: page; page-break-after: always; }
+.j1:last-child { break-after: auto; page-break-after: auto; }
+.j1 p { margin: 0 0 6px; text-align: justify; line-height: 1.35; }
+.j1-head { text-align: center; margin-bottom: 8px; line-height: 1.35; }
+.j1-addr { border-bottom: 1px dotted #000; min-height: 16px; }
+.j1-title { text-align: center; margin: 8px 0 6px; }
+.j1-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.j1-table th, .j1-table td { border: 1px solid #000; padding: 3px 5px; vertical-align: middle; font-size: 8.5pt; overflow-wrap: anywhere; }
+.j1-table th { font-weight: 700; text-align: center; }
+.j1-table td { height: 36px; }
+.j1-table td.addr { font-size: 7.5pt; line-height: 1.25; }
+.j1-table td.sig { text-align: center; padding: 1px; }
+.j1-table td.sig img { max-height: 32px; max-width: 100%; }
+.j1-foot { margin-top: 6px; font-size: 7.5pt; position: relative; }
+.j1-foot span { position: absolute; right: 0; bottom: 0; }

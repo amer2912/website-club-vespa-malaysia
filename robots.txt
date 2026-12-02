@@ -8,6 +8,7 @@ Disallow: /ahli/dashboard
 Disallow: /acara/kaunter
 Disallow: /acara/tiket
 Disallow: /ahli/borang
+Disallow: /ahli/koperasi
 Disallow: /borang/
 
 Sitemap: https://vespaclubmalaysia.com/sitemap.xml

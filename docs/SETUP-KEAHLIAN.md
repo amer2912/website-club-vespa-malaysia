@@ -439,3 +439,20 @@ Ruang **Syarat tambahan** boleh digunakan untuk projek perintis (cth. fi dikecua
 
 ### Jenis borang lain kemudian
 Jadual `documents` dan `document_signers` dibina untuk borang lain juga (contoh: akuan terima elaun crew, surat lantikan vendor, tuntutan perbelanjaan). Tambah jenis baharu dalam `doc_prefix()` dan kekangan `documents_doc_type_check` dalam SQL, kemudian bina borangnya dalam `assets/js/borang.js` dan susun atur cetaknya dalam `assets/js/doc-render.js`.
+
+## Borang pemohon koperasi (fail 023)
+Versi dalam talian bagi **Lampiran C, Jadual Pertama (Peraturan-Peraturan Koperasi 2010): Senarai Pemohon**.
+
+1. **SQL Editor:** jalankan `supabase/migrations/023_coop_applicants.sql` (perlu fail 007). Selamat dijalankan semula.
+2. Kongsi pautan **vespaclubmalaysia.com/borang/koperasi.html**. Butang **Salin pautan borang** ada di halaman AJK.
+3. Pemohon isi nama penuh, No. K/P, pekerjaan, alamat rumah, telefon, emel (pilihan) dan no. ahli VCM (pilihan), lukis tandatangan, dan tandakan persetujuan. Umur dikira sendiri daripada No. K/P.
+4. AJK buka **Borang & Baucar → Pemohon Koperasi** (`ahli/koperasi.html`) untuk melihat senarai, **Export Excel (CSV)**, atau **Cetak Jadual Pertama**. Cetakan ikut susun atur borang rasmi: A4 melintang, 10 pemohon setiap muka surat, berserta tandatangan. Isi nama dan alamat berdaftar koperasi di atas senarai sebelum mencetak.
+
+Peraturan pangkalan data:
+- satu No. K/P sekali sahaja
+- pemohon mesti 18 tahun ke atas
+- tandatangan dan persetujuan wajib
+- orang awam tidak boleh membaca senarai
+- hanya AJK editor boleh memadam entri
+
+Untuk menukar nama koperasi yang dipaparkan di borang awam, edit `COOP_NAME` di atas `assets/js/koperasi.js`.
