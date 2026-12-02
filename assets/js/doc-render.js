@@ -49,7 +49,7 @@
     completed: ["Lengkap", "pill--active"],
     cancelled: ["Dibatalkan", "pill--expired"],
   };
-  const TYPE = { payment_voucher: "Baucar bayaran", invoice: "Invois", receipt: "Resit" };
+  const TYPE = { payment_voucher: "Baucar bayaran", invoice: "Invois", receipt: "Resit", agreement: "Perjanjian" };
   const todayMYT = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kuala_Lumpur" });
   // [label, pill class] for a document, by type
   function statusOf(doc) {
@@ -59,6 +59,7 @@
       return doc.data?.due_on && doc.data.due_on < todayMYT() ? ["Lewat bayar", "pill--expired"] : ["Belum bayar", "pill--pending"];
     }
     if (doc.doc_type === "receipt") return ["Diterima", "pill--active"];
+    if (doc.doc_type === "agreement") return doc.status === "completed" ? ["Berkuat kuasa", "pill--active"] : ["Menunggu tandatangan", "pill--pending"];
     return STATUS[doc.status] || STATUS.pending;
   }
   const CLUB_BANK = { bank: "Malayan Banking Berhad (Maybank)", name: "Kelab Vespa Malaysia", account: "514495739571" };
@@ -133,6 +134,64 @@
     </article>`;
   }
 
+  // Platform agreement for outside organisers (SQL 022)
+  function agreement(doc, base) {
+    const d = doc.data || {};
+    const fee = `RM${money(d.fee_cents ?? 100)}`;
+    const days = Number(d.payout_days ?? 7);
+    const org = esc(d.organiser_name);
+    const v = (x, dash = "—") => (x ? esc(x) : dash);
+    const sales = d.sales_start || d.sales_end ? `${d.sales_start ? fmtDate(d.sales_start) : "tarikh halaman dibuka"} hingga ${d.sales_end ? fmtDate(d.sales_end) : "tarikh ditutup oleh VCM"}` : "seperti yang dipersetujui bersama";
+    const [statusText, statusCls] = statusOf(doc);
+    return `<article class="doc doc--agreement ${doc.status === "cancelled" ? "doc--cancelled" : ""}">
+      ${letterhead(base)}
+      <div class="doc-head">
+        <div><h2>PERJANJIAN PENGGUNAAN PLATFORM</h2><span class="muted">Jualan tiket dan barangan acara melalui laman web Kelab Vespa Malaysia</span></div>
+        <table class="doc-meta">
+          <tr><th>No. Perjanjian</th><td><strong>${esc(doc.doc_no)}</strong></td></tr>
+          <tr><th>Tarikh</th><td>${esc(fmtDate(doc.created_at))}</td></tr>
+          <tr><th>Status</th><td><span class="pill ${statusCls}">${statusText}</span></td></tr>
+        </table>
+      </div>
+      ${doc.status === "cancelled" ? `<div class="notice notice--error" style="margin-bottom:14px">Perjanjian ini telah DIBATALKAN${doc.cancel_reason ? `: ${esc(doc.cancel_reason)}` : ""}.</div>` : ""}
+      <p><strong>PERJANJIAN INI</strong> dibuat pada tarikh di atas <strong>ANTARA</strong>:</p>
+      <p><strong>KELAB VESPA MALAYSIA (VESPA CLUB MALAYSIA)</strong> (No. Pendaftaran PPM-010-14-02082019), pertubuhan berdaftar di bawah Akta Pertubuhan 1966, beralamat di No 40-3, Jalan 8/23E, Danau Kota, 53300 Kuala Lumpur (<strong>"VCM"</strong>);</p>
+      <p><strong>DAN</strong></p>
+      <p><strong>${org}</strong>${d.organiser_reg ? ` (No. Pendaftaran ${esc(d.organiser_reg)})` : ""}${d.organiser_address ? `, beralamat di ${esc(d.organiser_address)}` : ""} (<strong>"Penganjur"</strong>).</p>
+
+      <h3 class="doc-h">Butiran acara dan jualan</h3>
+      <table class="doc-kv">
+        <tr><th>Nama acara</th><td>${v(d.event_name)}</td></tr>
+        <tr><th>Tarikh &amp; tempat acara</th><td>${v([d.event_date ? fmtDate(d.event_date) : "", d.event_venue].filter(Boolean).join(" · "))}</td></tr>
+        <tr><th>Barangan / tiket dijual</th><td>${v(d.products)}</td></tr>
+        <tr><th>Tempoh jualan</th><td>${esc(sales)}</td></tr>
+        <tr><th>Fi platform</th><td><strong>${fee} bagi setiap transaksi berjaya</strong>, ditanggung oleh Penganjur</td></tr>
+        <tr><th>Tempoh pembayaran kepada Penganjur</th><td>${days} hari bekerja selepas tarikh acara</td></tr>
+        <tr><th>Akaun bank Penganjur</th><td>${v([d.payout_bank, d.payout_account, d.payout_name ? `(${d.payout_name})` : ""].filter(Boolean).join(" · "))}</td></tr>
+        <tr><th>Wakil Penganjur</th><td>${v([d.contact_phone, d.contact_email].filter(Boolean).join(" · "))}</td></tr>
+      </table>
+
+      <h3 class="doc-h">Terma dan syarat</h3>
+      <ol class="doc-terms">
+        <li><strong>Perkhidmatan.</strong> VCM membenarkan Penganjur menggunakan laman web vespaclubmalaysia.com untuk menjual tiket dan/atau barangan acara di atas, termasuk halaman acara, pembayaran dalam talian (FPX) melalui gerbang pembayaran VCM, tiket berkod QR untuk pembeli, sistem kaunter untuk daftar masuk dan penyerahan barangan, serta senarai pembeli dalam format CSV.</li>
+        <li><strong>Kutipan wang.</strong> Semua bayaran pembeli dikutip ke dalam akaun VCM. VCM memegang wang tersebut bagi pihak Penganjur sehingga pembayaran dibuat mengikut Fasal 3.</li>
+        <li><strong>Pembayaran kepada Penganjur.</strong> Dalam tempoh ${days} hari bekerja selepas tarikh acara, VCM akan membayar kepada akaun bank Penganjur di atas jumlah jualan bersih, iaitu jumlah kutipan <em>tolak</em> (a) fi platform ${fee} bagi setiap transaksi berjaya, (b) caj gerbang pembayaran sebenar yang dikenakan oleh penyedia pembayaran, dan (c) sebarang pemulangan wang atau tuntutan balik (chargeback). VCM akan menyertakan penyata jualan bersama pembayaran.</li>
+        <li><strong>Fi platform.</strong> Fi platform dikenakan bagi setiap transaksi yang berjaya dibayar, tanpa mengira bilangan barangan dalam transaksi tersebut. Fi platform tidak dikembalikan walaupun transaksi kemudiannya dibatalkan atau dipulangkan.</li>
+        <li><strong>Tanggungjawab Penganjur.</strong> Penganjur bertanggungjawab sepenuhnya ke atas acara dan barangan yang dijual, termasuk permit dan kelulusan pihak berkuasa, keselamatan peserta, insurans, harga, stok dan kualiti barangan, penyerahan atau penghantaran barangan, layanan pertanyaan pembeli, dan pematuhan undang-undang yang berkaitan.</li>
+        <li><strong>Pemulangan wang.</strong> Polisi pemulangan wang ditentukan oleh Penganjur dan dipaparkan di halaman acara. Jika acara dibatalkan atau ditangguhkan, Penganjur hendaklah memaklumkan VCM secara bertulis dengan segera, dan VCM akan memproses pemulangan wang daripada kutipan yang masih dipegang. Jika kutipan telah dibayar kepada Penganjur, Penganjur bertanggungjawab memulangkan wang kepada pembeli.</li>
+        <li><strong>Data peribadi.</strong> Data pembeli hanya digunakan untuk urusan acara ini, selaras dengan Akta Perlindungan Data Peribadi 2010. Penganjur tidak boleh menjual, berkongsi atau menggunakan data pembeli untuk tujuan lain tanpa kebenaran pembeli.</li>
+        <li><strong>Nama dan logo VCM.</strong> Penggunaan platform tidak bermaksud acara ini dianjurkan atau disokong oleh VCM. Penganjur tidak boleh menggunakan nama atau logo VCM dalam promosi tanpa kebenaran bertulis VCM, kecuali untuk menyatakan bahawa jualan dibuat melalui laman web VCM.</li>
+        <li><strong>Had tanggungan.</strong> VCM tidak bertanggungjawab ke atas pembatalan acara, kecederaan, kehilangan, kerosakan atau kelewatan barangan. Jumlah tanggungan VCM di bawah perjanjian ini tidak melebihi jumlah fi platform yang diterima oleh VCM bagi acara ini. VCM akan berusaha memastikan platform berfungsi, tetapi tidak menjamin ia bebas daripada gangguan teknikal.</li>
+        <li><strong>Penamatan.</strong> Mana-mana pihak boleh menamatkan perjanjian ini dengan notis bertulis. VCM boleh menutup jualan dengan serta-merta jika terdapat penipuan, aduan serius atau pelanggaran perjanjian. Selepas penamatan, kutipan yang dipegang akan diselesaikan mengikut Fasal 3 dan 6.</li>
+        <li><strong>Am.</strong> Perjanjian ini tertakluk kepada undang-undang Malaysia. Sebarang pindaan hendaklah dibuat secara bertulis dan dipersetujui kedua-dua pihak. Tandatangan digital melalui sistem VCM, berserta nama dan masa yang direkodkan, adalah sah sebagai tandatangan pihak-pihak.</li>
+        ${d.special_terms ? `<li><strong>Syarat tambahan.</strong> ${esc(d.special_terms)}</li>` : ""}
+      </ol>
+      <div class="doc-endblock"><p>Dengan menandatangani perjanjian ini, setiap pihak mengesahkan telah membaca, memahami dan bersetuju dengan semua terma di atas.</p>
+      <div class="doc-signs">${(doc.signers || []).map(signerBox).join("")}</div></div>
+      <p class="doc-foot">Dokumen ini dijana oleh sistem Kelab Vespa Malaysia. Setiap tandatangan digital direkodkan bersama nama dan masa ia dibuat.</p>
+    </article>`;
+  }
+
   function signerBox(s) {
     const signed = !!s.signed_at;
     return `<div class="doc-sign">
@@ -192,6 +251,7 @@
     if (doc.doc_type === "payment_voucher") return voucher(doc, base);
     if (doc.doc_type === "invoice") return invoice(doc, base);
     if (doc.doc_type === "receipt") return receipt(doc, base);
+    if (doc.doc_type === "agreement") return agreement(doc, base);
     return `<div class="notice notice--warn">Jenis dokumen belum disokong: ${esc(doc.doc_type)}</div>`;
   }
 

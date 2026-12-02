@@ -416,5 +416,43 @@ Jalankan `supabase/migrations/021_invoices_receipts.sql` selepas 020. Selamat di
 - **Penomboran 2026** bersambung dari dokumen kertas: VCM-INV-2026-001 (Clikcomm) dan VCM-RES-2026-001 sudah digunakan, jadi sistem mula dari 002.
 - Status invois: **Belum bayar**, **Lewat bayar** (selepas tarikh akhir), **Dibayar** atau **Dibatalkan**.
 
+### Perjanjian platform untuk penganjur luar (fail 022)
+Jalankan `supabase/migrations/022_agreements.sql` selepas 021. Selamat dijalankan semula.
+
+Untuk kelab atau syarikat lain yang mahu menjual tiket atau baju acara melalui laman web VCM. Klik **+ Perjanjian** dan isi:
+- maklumat penganjur dan wakilnya
+- butiran acara dan tempoh jualan
+- fi platform (lalai **RM1.00 setiap transaksi berjaya**, ditanggung penganjur)
+- tempoh bayaran kepada penganjur (lalai 7 hari bekerja selepas acara)
+- akaun bank penganjur
+
+Nombor `VCM-AGR-<tahun>-<nombor>` diberi automatik. Dua pautan tandatangan dijana, satu untuk **wakil penganjur** (dengan No. K/P) dan satu untuk **wakil VCM**. Status menjadi **Berkuat kuasa** selepas kedua-dua pihak menandatangani.
+
+Terma utama:
+- wang pembeli dikutip ke akaun VCM dan dibayar kepada penganjur selepas acara, tolak fi platform, caj gateway dan pemulangan wang
+- penganjur bertanggungjawab ke atas acara, barangan, penghantaran dan polisi pemulangan wang
+- data pembeli dilindungi di bawah PDPA 2010
+- nama dan logo VCM tidak boleh digunakan tanpa kebenaran
+- had tanggungan VCM ialah jumlah fi yang diterima
+
+Ruang **Syarat tambahan** boleh digunakan untuk projek perintis (cth. fi dikecualikan). Teks perjanjian ada dalam `assets/js/doc-render.js` (fungsi `agreement`). **Semak teks ini dengan peguam sebelum digunakan.**
+
 ### Jenis borang lain kemudian
 Jadual `documents` dan `document_signers` dibina untuk borang lain juga (contoh: akuan terima elaun crew, surat lantikan vendor, tuntutan perbelanjaan). Tambah jenis baharu dalam `doc_prefix()` dan kekangan `documents_doc_type_check` dalam SQL, kemudian bina borangnya dalam `assets/js/borang.js` dan susun atur cetaknya dalam `assets/js/doc-render.js`.
+
+## Borang pemohon koperasi (fail 023)
+Versi dalam talian bagi **Lampiran C, Jadual Pertama (Peraturan-Peraturan Koperasi 2010): Senarai Pemohon**.
+
+1. **SQL Editor:** jalankan `supabase/migrations/023_coop_applicants.sql` (perlu fail 007). Selamat dijalankan semula.
+2. Kongsi pautan **vespaclubmalaysia.com/borang/koperasi.html**. Butang **Salin pautan borang** ada di halaman AJK.
+3. Pemohon isi nama penuh, No. K/P, pekerjaan, alamat rumah, telefon, emel (pilihan) dan no. ahli VCM (pilihan), lukis tandatangan, dan tandakan persetujuan. Umur dikira sendiri daripada No. K/P.
+4. AJK buka **Borang & Baucar → Pemohon Koperasi** (`ahli/koperasi.html`) untuk melihat senarai, **Export Excel (CSV)**, atau **Cetak Jadual Pertama**. Cetakan ikut susun atur borang rasmi: A4 melintang, 10 pemohon setiap muka surat, berserta tandatangan. Isi nama dan alamat berdaftar koperasi di atas senarai sebelum mencetak.
+
+Peraturan pangkalan data:
+- satu No. K/P sekali sahaja
+- pemohon mesti 18 tahun ke atas
+- tandatangan dan persetujuan wajib
+- orang awam tidak boleh membaca senarai
+- hanya AJK editor boleh memadam entri
+
+Untuk menukar nama koperasi yang dipaparkan di borang awam, edit `COOP_NAME` di atas `assets/js/koperasi.js`.

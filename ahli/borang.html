@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=67">
+<link rel="stylesheet" href="../assets/css/style.css?v=69">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +57,8 @@
           <button class="btn btn--small editor-only" type="button" id="bv-new">+ Baucar bayaran</button>
           <button class="btn btn--small editor-only" type="button" id="bv-new-inv">+ Invois</button>
           <button class="btn btn--small editor-only" type="button" id="bv-new-res">+ Resit</button>
+          <button class="btn btn--small editor-only" type="button" id="bv-new-agr">+ Perjanjian</button>
+          <a class="btn btn--line btn--small" href="koperasi.html">Pemohon Koperasi</a>
           <a class="btn btn--line btn--small" href="admin.html">Members</a>
           <a class="btn btn--line btn--small" href="dashboard.html">Dashboard</a>
         </div>
@@ -65,7 +67,7 @@
       <div class="toolbar">
         <div class="field"><label for="bv-search">Cari</label><input id="bv-search" type="search" placeholder="No. dokumen, nama, program atau perkara"></div>
         <div class="field" style="flex:0 1 200px"><label for="bv-type">Jenis</label>
-          <select id="bv-type"><option value="all">Semua</option><option value="payment_voucher">Baucar bayaran</option><option value="invoice">Invois</option><option value="receipt">Resit</option></select></div>
+          <select id="bv-type"><option value="all">Semua</option><option value="payment_voucher">Baucar bayaran</option><option value="invoice">Invois</option><option value="receipt">Resit</option><option value="agreement">Perjanjian</option></select></div>
         <div class="field" style="flex:0 1 220px"><label for="bv-status">Status</label>
           <select id="bv-status"><option value="all">Semua</option><option value="pending">Menunggu tandatangan / belum bayar</option><option value="completed">Lengkap / dibayar</option><option value="cancelled">Dibatalkan</option></select></div>
       </div>
@@ -216,6 +218,67 @@
       </div>
     </dialog>
 
+    <dialog class="modal modal--wide" id="agr-dialog">
+      <div class="panel">
+        <h2>Perjanjian penggunaan platform</h2>
+        <p>Untuk penganjur luar yang mahu menjual tiket atau baju acara melalui laman web VCM. Wang dikutip ke akaun VCM dan dibayar kepada penganjur selepas acara, tolak fi platform dan caj gateway. Nombor VCM-AGR diberi secara automatik.</p>
+        <form id="agr-form" class="form" novalidate>
+          <div class="form-section"><h3 class="h3">Penganjur</h3>
+            <div class="form-row">
+              <div class="field"><label for="ag-org">Nama penganjur (kelab / syarikat) <span class="req">*</span></label><input id="ag-org" maxlength="150" required placeholder="cth. SLP Riders"></div>
+              <div class="field"><label for="ag-reg">No. pendaftaran (ROS / SSM)</label><input id="ag-reg" maxlength="40"></div>
+            </div>
+            <div class="field"><label for="ag-address">Alamat</label><input id="ag-address" maxlength="300"></div>
+            <div class="form-row">
+              <div class="field"><label for="ag-rep">Nama wakil yang menandatangani <span class="req">*</span></label><input id="ag-rep" maxlength="120" required></div>
+              <div class="field"><label for="ag-rep-title">Jawatan wakil</label><input id="ag-rep-title" maxlength="80" placeholder="cth. Presiden"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="ag-phone">No. telefon wakil (WhatsApp)</label><input id="ag-phone" maxlength="25" inputmode="tel"></div>
+              <div class="field"><label for="ag-email">Emel wakil</label><input id="ag-email" type="email" maxlength="120"></div>
+            </div>
+          </div>
+          <div class="form-section"><h3 class="h3">Acara &amp; jualan</h3>
+            <div class="form-row">
+              <div class="field"><label for="ag-event">Nama acara <span class="req">*</span></label><input id="ag-event" maxlength="150" required placeholder="cth. SLP 2.0 Nature Escape"></div>
+              <div class="field"><label for="ag-venue">Tempat acara</label><input id="ag-venue" maxlength="150" placeholder="cth. Sedim, Kedah"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="ag-date">Tarikh acara</label><input id="ag-date" type="date"></div>
+              <div class="field"><label for="ag-products">Tiket / barangan dijual</label><input id="ag-products" maxlength="200" placeholder="cth. Tiket penyertaan + baju acara"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="ag-start">Jualan dibuka</label><input id="ag-start" type="date"></div>
+              <div class="field"><label for="ag-end">Jualan ditutup</label><input id="ag-end" type="date"></div>
+            </div>
+          </div>
+          <div class="form-section"><h3 class="h3">Fi &amp; pembayaran kepada penganjur</h3>
+            <div class="form-row">
+              <div class="field"><label for="ag-fee">Fi platform setiap transaksi (RM)</label><input id="ag-fee" type="number" min="0" step="0.01" value="1.00"></div>
+              <div class="field"><label for="ag-days">Bayar kepada penganjur dalam (hari bekerja selepas acara)</label><input id="ag-days" type="number" min="1" max="60" step="1" value="7"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="ag-bank">Bank penganjur</label><input id="ag-bank" maxlength="60"></div>
+              <div class="field"><label for="ag-account">No. akaun penganjur</label><input id="ag-account" maxlength="30" inputmode="numeric"></div>
+            </div>
+            <div class="field"><label for="ag-accname">Nama pemegang akaun</label><input id="ag-accname" maxlength="120"></div>
+            <div class="field"><label for="ag-special">Syarat tambahan (pilihan)</label><textarea id="ag-special" rows="2" maxlength="600" placeholder="cth. Projek perintis: fi platform dikecualikan."></textarea></div>
+          </div>
+          <div class="form-section"><h3 class="h3">Tandatangan VCM</h3>
+            <div class="form-row">
+              <div class="field"><label for="ag-club">Ditandatangani bagi pihak VCM oleh</label><select id="ag-club"></select></div>
+              <div class="field"><label for="ag-club-phone">No. telefon (WhatsApp)</label><input id="ag-club-phone" maxlength="25" inputmode="tel"></div>
+            </div>
+          </div>
+          <div id="ag-msg" class="notice" hidden aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="ag-save">Simpan &amp; dapatkan pautan</button>
+            <button class="btn btn--line" type="button" data-close="agr-dialog">Batal</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
     <dialog class="modal" id="paid-dialog">
       <div class="panel">
         <h2>Tandakan invois dibayar</h2>
@@ -297,7 +360,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=47"></script>
 <script src="../assets/js/main.js?v=62"></script>
-<script src="../assets/js/doc-render.js?v=2"></script>
-<script src="../assets/js/borang.js?v=2"></script>
+<script src="../assets/js/doc-render.js?v=3"></script>
+<script src="../assets/js/borang.js?v=3"></script>
 </body>
 </html>

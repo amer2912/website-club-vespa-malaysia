@@ -75,10 +75,12 @@
       $("#sg-title").textContent = `Tandatangan: ${me.label || "anda"}`;
       if (me.name && !$("#sg-name").value) $("#sg-name").value = me.name;
       const isRecipient = me.role === "recipient";
-      $("#sg-ic-field").hidden = !isRecipient;
-      $("#sg-agree-text").textContent = isRecipient
-        ? `Saya mengaku telah menerima bayaran sebanyak RM ${D.money(doc.total_cents)} seperti butiran di atas.`
-        : "Saya telah menyemak dan meluluskan bayaran ini.";
+      $("#sg-ic-field").hidden = !(isRecipient || me.role === "organiser");
+      $("#sg-agree-text").textContent = doc.doc_type === "agreement"
+        ? `Saya telah membaca, memahami dan bersetuju dengan semua terma perjanjian ini, dan saya diberi kuasa untuk menandatanganinya ${me.role === "organiser" ? `bagi pihak ${doc.data?.organiser_name || "Penganjur"}` : "bagi pihak Kelab Vespa Malaysia"}.`
+        : isRecipient
+          ? `Saya mengaku telah menerima bayaran sebanyak RM ${D.money(doc.total_cents)} seperti butiran di atas.`
+          : "Saya telah menyemak dan meluluskan bayaran ini.";
       requestAnimationFrame(sizePad);
     }
     if (doc.status === "cancelled") note("Dokumen ini telah dibatalkan oleh AJK. Tiada tandatangan diperlukan.", "warn");

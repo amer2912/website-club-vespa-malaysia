@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemohon Koperasi | Vespa Club Malaysia</title>
+<meta name="description" content="AJK: senarai pemohon pendaftaran koperasi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111214">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=69">
+<style media="print">
+@page { size: A4 landscape; margin: 10mm 12mm; }
+#kp-main, #kp-loading, #kp-denied { display: none !important; }
+#kp-print { display: block !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Vespa Club Malaysia home">
+      <img src="../assets/img/logo.png" alt="" width="46" height="46">
+      <span class="brand-text">Vespa Club Malaysia<small>Kelab Vespa Malaysia</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../team.html">Team</a>
+      <a href="../events.html">Events</a>
+      <a href="../shop.html">Shop</a>
+      <a href="../bengkel.html">Workshops</a>
+      <a href="../contact.html">Contact</a>
+      <a href="./" aria-current="page">Members</a>
+      <a class="btn" data-join href="./">Join the club</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="portal">
+  <div class="wrap">
+<noscript><div class="notice notice--warn">Please turn on JavaScript.</div></noscript>
+    <section id="kp-loading" class="center" style="padding:80px 0"><div class="spinner" aria-hidden="true"></div><p class="muted">Loading…</p></section>
+    <section id="kp-denied" hidden>
+      <div class="portal-head"><span class="eyebrow">AJK</span><h1>Koperasi</h1></div>
+      <div class="panel panel--narrow"><h2 id="kp-denied-title">AJK sahaja</h2><p id="kp-denied-text">Halaman ini untuk AJK.</p><a class="btn" href="./">Ke portal ahli</a></div>
+    </section>
+    <section id="kp-main" hidden>
+      <div class="portal-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+        <div><div class="coop-brand coop-brand--small"><img src="../assets/img/kvwj-logo.png" alt="" width="56" height="56"><div><strong>Kelab Vespa Wilayah Jengka</strong><span>Pahang Darul Makmur</span></div></div><span class="eyebrow">AJK</span><h1>Pemohon Koperasi</h1><p class="muted">Data daripada borang dalam talian <a id="kp-link" href="../borang/koperasi.html" target="_blank" rel="noopener">borang/koperasi.html</a> (Jadual Pertama, Peraturan-Peraturan Koperasi 2010).</p></div>
+        <div class="form-actions">
+          <button class="btn btn--small" type="button" id="kp-copy">Salin pautan borang</button>
+          <button class="btn btn--small" type="button" id="kp-export">Export Excel (CSV)</button>
+          <button class="btn btn--small" type="button" id="kp-printbtn">Cetak Jadual Pertama</button>
+          <a class="btn btn--line btn--small" href="borang.html">Borang &amp; Baucar</a>
+        </div>
+      </div>
+      <div id="kp-msg" class="notice" hidden aria-live="polite" style="margin-bottom:16px"></div>
+      <div class="form-row" style="margin-bottom:16px">
+        <div class="field"><label for="kp-coopname">Nama koperasi (untuk cetakan)</label><input id="kp-coopname" maxlength="150" placeholder="cth. Koperasi Vespa Malaysia Berhad"></div>
+        <div class="field"><label for="kp-coopaddr">Alamat berdaftar koperasi (untuk cetakan)</label><input id="kp-coopaddr" maxlength="250"></div>
+      </div>
+      <div class="toolbar"><div class="field"><label for="kp-search">Cari</label><input id="kp-search" type="search" placeholder="Nama, No. K/P, telefon atau pekerjaan"></div></div>
+      <div class="table-scroll">
+        <table class="table" style="min-width:1000px">
+          <thead><tr><th>Bil.</th><th style="min-width:240px">Nama penuh</th><th>No. K/P</th><th>Umur</th><th>Pekerjaan</th><th>Telefon</th><th>No. ahli</th><th>Didaftar</th><th>Tandatangan</th><th></th></tr></thead>
+          <tbody id="kp-rows"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="kp-total" style="font-size:.85rem;margin-top:10px"></p>
+      <p class="muted" style="font-size:.8rem">Data peribadi. Gunakan untuk pendaftaran koperasi sahaja, jangan kongsi di luar AJK dan penaja koperasi.</p>
+    </section>
+    <div id="kp-print" hidden></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/img/logo.png" alt="Vespa Club Malaysia badge" width="72" height="72" loading="lazy">
+        <strong>Kelab Vespa Malaysia</strong>
+        <p>Vespa Club Malaysia. Registered with the Registrar of Societies Malaysia (ROS), PPM-010-14-02082019.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About us</a></li>
+          <li><a href="../team.html">Team</a></li>
+          <li><a href="../events.html">Events &amp; news</a></li>
+          <li><a href="../shop.html">Shop</a></li>
+          <li><a href="../bengkel.html">Workshops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact" data-email>vespaclubmalaysia1946 [at] gmail.com</a></li>
+          <li>40, Jalan 8/23E, Taman Danau Kota, 53300 Kuala Lumpur</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="socials">
+          <a href="https://www.facebook.com/vespaclubmalaysia/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a>
+          <a href="https://www.instagram.com/vespaclubmalaysia/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#contact" data-email aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+        <p style="margin-top:22px"><a class="link-arrow" data-join href="./" style="color:#fff">Join membership <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Kelab Vespa Malaysia (Vespa Club Malaysia). All rights reserved.</span>
+      <span class="footer-policies"><a href="../privacy-policy.html">Privacy Policy</a><a href="../refund-policy.html">Refund Policy</a><a href="../shipping-policy.html">Shipping &amp; Returns</a><a href="../contact.html">Contact</a></span>
+      <span>More than just a ride.</span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=47"></script>
+<script src="../assets/js/main.js?v=62"></script>
+<script src="../assets/js/koperasi-admin.js?v=1"></script>
+</body>
+</html>
