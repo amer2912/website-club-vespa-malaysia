@@ -17,7 +17,7 @@
   const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
   let list = [];
   let isEditor = false;
-  try { $("#kp-coopname").value = localStorage.getItem("vcm-coop-name") || ""; $("#kp-coopaddr").value = localStorage.getItem("vcm-coop-addr") || ""; } catch { /* private mode */ }
+  try { $("#kp-coopname").value = localStorage.getItem("vcm-coop-name") || "Koperasi Vespa Jengka Berhad"; $("#kp-coopaddr").value = localStorage.getItem("vcm-coop-addr") || ""; } catch { /* private mode */ }
   ["kp-coopname", "kp-coopaddr"].forEach((id) => $(`#${id}`).addEventListener("input", () => { try { localStorage.setItem(id === "kp-coopname" ? "vcm-coop-name" : "vcm-coop-addr", $(`#${id}`).value); } catch { /* ignore */ } }));
 
   async function init() {
@@ -38,15 +38,15 @@
   }
   function render() {
     const q = $("#kp-search").value.trim().toLowerCase();
-    const rows = list.map((r, i) => ({ ...r, no: i + 1 })).filter((r) => !q || [r.full_name, r.nric, r.phone, r.occupation, r.member_no].join(" ").toLowerCase().includes(q));
+    const rows = list.map((r, i) => ({ ...r, no: i + 1 })).filter((r) => !q || [r.full_name, r.nric, r.phone, r.occupation].join(" ").toLowerCase().includes(q));
     $("#kp-rows").innerHTML = rows.length ? rows.map((r) => `<tr>
       <td>${r.no}</td><td><strong>${esc(r.full_name)}</strong><br><span class="muted" style="font-size:.8rem">${esc(r.address)}</span></td>
       <td style="white-space:nowrap">${esc(ic(r.nric))}</td><td>${esc(r.age)}</td><td>${esc(r.occupation)}</td>
       <td style="white-space:nowrap">${esc(r.phone)}${r.email ? `<br><span class="muted" style="font-size:.8rem">${esc(r.email)}</span>` : ""}</td>
-      <td>${esc(r.member_no || "")}</td><td style="white-space:nowrap">${esc(fmt(r.created_at))}</td>
+      <td style="white-space:nowrap">${esc(fmt(r.created_at))}</td>
       <td><img src="${esc(r.signature)}" alt="Tandatangan" style="max-height:40px;max-width:120px"></td>
       <td>${isEditor ? `<button class="link-btn" type="button" data-del="${r.id}">Padam</button>` : ""}</td></tr>`).join("")
-      : `<tr><td colspan="10" class="muted">${list.length ? "Tiada padanan." : "Belum ada pemohon. Salin pautan borang dan kongsi melalui WhatsApp."}</td></tr>`;
+      : `<tr><td colspan="9" class="muted">${list.length ? "Tiada padanan." : "Belum ada pemohon. Salin pautan borang dan kongsi melalui WhatsApp."}</td></tr>`;
     $("#kp-total").textContent = `${list.length} pemohon`;
   }
   $("#kp-search").addEventListener("input", render);
@@ -63,8 +63,8 @@
   });
   $("#kp-export").addEventListener("click", () => {
     const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const head = ["Bil.", "Nama Penuh", "No. Kad Pengenalan", "Umur", "Pekerjaan", "Alamat Rumah", "No. Telefon", "Emel", "No. Ahli VCM", "Tarikh Daftar"];
-    const lines = list.map((r, i) => [i + 1, r.full_name, `'${ic(r.nric)}`, r.age, r.occupation, r.address, `'${r.phone}`, r.email, r.member_no, fmt(r.created_at)].map(cell).join(","));
+    const head = ["Bil.", "Nama Penuh", "No. Kad Pengenalan", "Umur", "Pekerjaan", "Alamat Rumah", "No. Telefon", "Emel", "Tarikh Daftar"];
+    const lines = list.map((r, i) => [i + 1, r.full_name, `'${ic(r.nric)}`, r.age, r.occupation, r.address, `'${r.phone}`, r.email, fmt(r.created_at)].map(cell).join(","));
     const blob = new Blob(["﻿" + [head.map(cell).join(","), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     a.download = `pemohon-koperasi-${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kuala_Lumpur" })}.csv`; a.click();
