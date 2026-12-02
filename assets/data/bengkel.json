@@ -167,6 +167,22 @@
       "phone": "Along: 011-2782 9327; Angah: 011-2782 9318",
       "whatsapp": true,
       "types": []
+    },
+    {
+      "name": "Hgarage Autoworks",
+      "state": "Selangor",
+      "area": "Seri Kembangan",
+      "address": "5-1, Jalan BPP 5/1, Pusat Bandar Putra Permai, 43300 Seri Kembangan, Selangor",
+      "hours": [
+        "Monday – Saturday: 11:00 am – 6:00 pm",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "Feroz: +60 12-686 5759; Payan: +60 19-859 0342",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ],
+      "services": "Modern Vespa only (injection): servicing, performance, tuning, spare parts · Vespa moden sahaja (injection): servis, performance, tuning, alat ganti"
     }
   ]
 }
