@@ -455,4 +455,4 @@ Peraturan pangkalan data:
 - orang awam tidak boleh membaca senarai
 - hanya AJK editor boleh memadam entri
 
-Untuk menukar nama koperasi yang dipaparkan di borang awam, edit `COOP_NAME` di atas `assets/js/koperasi.js`.
+Nama koperasi: **Koperasi Vespa Jengka Berhad**. Untuk menukarnya, edit `COOP_NAME` di atas `assets/js/koperasi.js` dan tajuk dalam `borang/koperasi.html`.

@@ -17,7 +17,7 @@
   const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
   let list = [];
   let isEditor = false;
-  try { $("#kp-coopname").value = localStorage.getItem("vcm-coop-name") || ""; $("#kp-coopaddr").value = localStorage.getItem("vcm-coop-addr") || ""; } catch { /* private mode */ }
+  try { $("#kp-coopname").value = localStorage.getItem("vcm-coop-name") || "Koperasi Vespa Jengka Berhad"; $("#kp-coopaddr").value = localStorage.getItem("vcm-coop-addr") || ""; } catch { /* private mode */ }
   ["kp-coopname", "kp-coopaddr"].forEach((id) => $(`#${id}`).addEventListener("input", () => { try { localStorage.setItem(id === "kp-coopname" ? "vcm-coop-name" : "vcm-coop-addr", $(`#${id}`).value); } catch { /* ignore */ } }));
 
   async function init() {
