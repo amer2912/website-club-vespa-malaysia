@@ -199,6 +199,21 @@
         "moden"
       ],
       "services": "Piaggio, Vespa & Gilera: servicing, repairs, engine overhaul, spare parts & accessories · Servis, baik pulih, overhaul enjin, alat ganti"
+    },
+    {
+      "name": "Double H Motor",
+      "state": "Johor",
+      "area": "Johor Bahru",
+      "address": "4M, Susur 3, Jalan Tun Abdul Razak, 80000 Johor Bahru, Johor",
+      "hours": [
+        "Saturday – Thursday: 10:00 am – 8:00 pm",
+        "Friday: closed · Jumaat: tutup"
+      ],
+      "phone": "016-715 2744",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
     }
   ]
 }
