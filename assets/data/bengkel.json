@@ -214,6 +214,39 @@
       "types": [
         "moden"
       ]
+    },
+    {
+      "name": "Scootpedia Scootershop",
+      "state": "Kuala Lumpur",
+      "area": "Jalan Kuching",
+      "address": "No. 7, Block L, Flat PKNS, Jalan Kuching, 51200 Kuala Lumpur",
+      "hours": [
+        "Monday – Friday: 11:00 am – 7:00 pm",
+        "Saturday: 11:00 am – 8:00 pm",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "Mamu: 010-279 1699",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ],
+      "services": "Servicing, repairs, spare parts, accessories, performance upgrades, custom paintwork and repainting. Authorised dealer for SIP Scootershop and Scooter Center; official Malossi retailer (modern & classic Vespa) · Servis, baik pulih, alat ganti, aksesori, upgrade performance dan cat custom"
+    },
+    {
+      "name": "Izharado Workshop",
+      "state": "Kuala Lumpur",
+      "area": "Jalan Kuching",
+      "address": "No. 6, Block L, Flat PKNS, Jalan Kuching, 51200 Kuala Lumpur",
+      "hours": [
+        "Monday – Saturday: 10:00 am – 7:00 pm",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "Iz: +60 18-325 4811",
+      "whatsapp": true,
+      "types": [
+        "klasik"
+      ],
+      "services": "Classic Vespa restoration, servicing, modifications, spare parts and technical advice. Walk-ins welcome, no appointment needed · Restorasi, servis, modifikasi dan alat ganti Vespa klasik. Walk-in dialu-alukan"
     }
   ]
 }
