@@ -59,6 +59,16 @@ const EVENTS = [
     summary: "Scooter gathering, dyno battle, scooter show and lifestyle exhibition, with a Vespa S125 as the grand lucky draw prize. Official 250gsm T-shirt: RM80, with automatic entry to the Scooter Show and lucky draw.",
   },
   {
+    title: "Vespa Meet & Gathering",
+    subtitle: "2026",
+    date: "2026-12-20",
+    place: "Tok Gindo Campsite",
+    image: "assets/img/events/vespa-gathering-2026-poster.jpg",
+    tickets: "acara/vespa-gathering-2026.html",
+    ticketLabel: "Register · Daftar",
+    summary: "A Sunday by the river, 12 PM to 6 PM: barbecue, river dip and time with the Vespa community, plus the Anugerah Seri Setia VCM and a lucky draw. RM30, or RM20 for VCM members, food and entry included. Open to classic and modern Vespa owners; 150 places only.",
+  },
+  {
     title: "Vespa ke Puncak Kinabalu",
     subtitle: "2025",
     date: "2025-01-01",
