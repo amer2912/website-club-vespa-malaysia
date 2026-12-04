@@ -9,7 +9,12 @@
 // (getBillTransactions) and only a confirmed payment of the exact amount, for
 // this order, marks the ticket paid. Deploy with JWT verification turned OFF.
 //
-// Secret: TOYYIBPAY_BASE_URL (same as event-checkout).
+// Orders paid through Billplz (event_orders.provider = 'billplz', SQL 024) are
+// confirmed with the Billplz API instead: Billplz posts { id } here as its
+// callback, and the ticket page sends the bill id from the Billplz redirect.
+//
+// Secrets: TOYYIBPAY_BASE_URL (same as event-checkout); BILLPLZ_API_KEY and
+// BILLPLZ_BASE_URL for Billplz orders.
 
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
@@ -32,6 +37,9 @@ function firstKey(...names: string[]): string {
 }
 const SERVICE_KEY = firstKey("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY", "VCM_SECRET_KEY");
 const TP_BASE = (Deno.env.get("TOYYIBPAY_BASE_URL") ?? "https://dev.toyyibpay.com").replace(/\/+$/, "");
+const BP_KEY = Deno.env.get("BILLPLZ_API_KEY") ?? "";
+const BP_BASE = (Deno.env.get("BILLPLZ_BASE_URL") ?? "").replace(/\/+$/, "").replace(/\/api$/, "");
+type BillplzBill = { id?: string; paid?: boolean; state?: string; paid_amount?: number; amount?: number; reference_1?: string };
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -56,10 +64,11 @@ async function readInput(req: Request): Promise<CallbackInput> {
   try {
     if (type.includes("application/json")) {
       const body = await req.json();
-      return { billCode: body?.billcode ?? body?.billCode ?? null, ticketCode: body?.code ?? null };
+      return { billCode: body?.billcode ?? body?.billCode ?? body?.id ?? null, ticketCode: body?.code ?? null };
     }
+    // ToyyibPay posts billcode; Billplz posts id.
     const form = await req.formData();
-    return { billCode: (form.get("billcode") ?? form.get("billCode"))?.toString() ?? null, ticketCode: form.get("code")?.toString() ?? null };
+    return { billCode: (form.get("billcode") ?? form.get("billCode") ?? form.get("id"))?.toString() ?? null, ticketCode: form.get("code")?.toString() ?? null };
   } catch {
     return { billCode: null, ticketCode: null };
   }
@@ -72,19 +81,55 @@ Deno.serve(async (req) => {
   const input = await readInput(req);
   const givenBill = input.billCode?.trim() ?? "";
   const ticketCode = input.ticketCode?.trim().toLowerCase() ?? "";
-  const byBill = /^[A-Za-z0-9]{4,32}$/.test(givenBill);
+  const byBill = /^[A-Za-z0-9_-]{4,40}$/.test(givenBill);
   const byTicket = !byBill && /^[0-9a-f]{32}$/.test(ticketCode);
   if (!byBill && !byTicket) return reply(400, { error: "Missing bill code" });
   if (!SERVICE_KEY) return reply(500, { error: "Server keys are not configured." });
 
   const service = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
-  const lookup = service.from("event_orders").select("id, amount_cents, status, bill_code");
+  const lookup = service.from("event_orders").select("id, amount_cents, status, bill_code, provider");
   const { data: order, error: findError } = await (byBill ? lookup.eq("bill_code", givenBill) : lookup.eq("ticket_code", ticketCode)).maybeSingle();
   if (findError) return reply(500, { error: "Lookup failed" });
   if (!order) return reply(404, { error: "Unknown bill" });
   if (order.status === "paid") return reply(200, { status: "paid" });
   const billCode: string = order.bill_code ?? "";
   if (!billCode) return reply(200, { status: order.status }); // payment page was never opened
+
+  if (order.provider === "billplz") {
+    if (!BP_KEY || !BP_BASE) return reply(500, { error: "Billplz is not set up." });
+    let bill: BillplzBill = {};
+    try {
+      const res = await fetch(`${BP_BASE}/api/v3/bills/${encodeURIComponent(billCode)}`, {
+        headers: { Authorization: "Basic " + btoa(`${BP_KEY}:`) },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      bill = await res.json();
+    } catch (err) {
+      console.error("Billplz get bill failed", billCode, String(err));
+      return reply(502, { error: "Could not confirm with Billplz" });
+    }
+    if (bill.paid === true && bill.state === "paid") {
+      if (bill.reference_1 && bill.reference_1 !== order.id) {
+        console.error("Reference mismatch", billCode);
+        return reply(409, { error: "Reference mismatch" });
+      }
+      const { error } = await service.rpc("event_mark_paid", {
+        p_order: order.id,
+        p_provider_ref: `billplz:${billCode}`,
+        p_amount_cents: Number(bill.paid_amount ?? bill.amount ?? 0),
+      });
+      if (error) {
+        console.error("event_mark_paid failed", error.message);
+        return reply(500, { error: "Could not confirm the ticket" });
+      }
+      return reply(200, { status: "paid" });
+    }
+    if (bill.state === "deleted") {
+      await service.rpc("event_mark_failed", { p_order: order.id });
+      return reply(200, { status: "failed" });
+    }
+    return reply(200, { status: "pending" });
+  }
 
   let transactions: ToyyibTransaction[] = [];
   try {
