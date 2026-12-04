@@ -907,3 +907,14 @@ dialog.modal.modal--wide { width: min(860px, calc(100vw - 32px)); }
 .j1-table td.sig img { max-height: 32px; max-width: 100%; }
 .j1-foot { margin-top: 6px; font-size: 7.5pt; position: relative; }
 .j1-foot span { position: absolute; right: 0; bottom: 0; }
+
+/* Vespa Meet & Gathering 2026 */
+.gather-agenda, .gather-award { margin: 22px 0; }
+.gather-agenda h2, .gather-award h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+.gather-agenda ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.gather-agenda li { background: var(--paper-2); padding: 12px 14px; display: grid; gap: 2px; }
+.gather-agenda li span { font-size: .85rem; color: var(--muted); }
+.gather-award { background: var(--ink); color: #fff; padding: 18px 20px; }
+.gather-award h2 { color: var(--yellow); }
+.gather-award p { margin: 0 0 8px; opacity: .85; font-size: .95rem; }
+.gather-award ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: .95rem; }

@@ -13,6 +13,8 @@
   const rm = (cents) => `RM${(cents / 100).toFixed(2)}`;
   const note = (el, text, kind = "info") => { el.textContent = text || ""; el.className = `notice notice--${kind}`; el.hidden = !text; };
   const eventId = document.body.dataset.event;
+  // Registration-only events (data-unit="entry") say "registration" instead of "pack".
+  const U = document.body.dataset.unit === "entry" ? { en: "registration", ms: "pendaftaran" } : { en: "pack", ms: "pek" };
   // Site-wide maintenance switch (supabase-config.js): no new online payments.
   const pause = window.VCM_MAINTENANCE || {};
   const paused = pause.paymentsPaused === true;
@@ -82,10 +84,10 @@
     const logout = `<button type="button" class="link-btn" id="ev-logout">Not you? Log out · Log keluar</button>`;
     const html = {
       ok: `<label class="check member-box__check"><input type="checkbox" id="ev-use-member" checked>
-             <span><strong>Member price ${esc(rm(memberPrice))} for my own pack</strong>${off ? ` <span class="save-chip">${esc(off)}</span>` : ""} · Harga ahli untuk pek saya<br><span class="muted">${who}</span></span></label>
-           <span class="muted">Untick to buy an extra pack for someone else at ${esc(rm(price))}. · Buang tanda untuk beli pek tambahan untuk orang lain.</span>`,
-      used: `<strong>You have already bought your member-price pack.</strong>
-             <span>Anda telah membeli pek harga ahli. Extra packs are ${esc(rm(price))}. · ${who}</span>`,
+             <span><strong>Member price ${esc(rm(memberPrice))} for my own ${U.en}</strong>${off ? ` <span class="save-chip">${esc(off)}</span>` : ""} · Harga ahli untuk ${U.ms} saya<br><span class="muted">${who}</span></span></label>
+           <span class="muted">Untick to buy an extra ${U.en} for someone else at ${esc(rm(price))}. · Buang tanda untuk beli ${U.ms} tambahan untuk orang lain.</span>`,
+      used: `<strong>You have already bought your member-price ${U.en}.</strong>
+             <span>Anda telah membeli ${U.ms} harga ahli. Extra ${U.en}s are ${esc(rm(price))}. · ${who}</span>`,
       expired: `<strong>Your membership is not active on the event date</strong> (valid until ${esc(fmtDay(q.expires_on))}).
              <span>Keahlian anda perlu diperbaharui. Renew in the member portal, then come back for the member price.</span>
              <a class="btn btn--small" href="${loginLink()}">Renew membership · Perbaharui</a>`,

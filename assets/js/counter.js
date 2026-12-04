@@ -20,8 +20,8 @@
       badEmail: "Please enter a valid email.", badCode: "Wrong or expired code.",
       noAccess: "This account has no counter access for any event. Ask the VCM AJK to add your email as an organiser.",
       viewOnly: " · view only", notFound: "Ticket not found.", otherEvent: (t) => `This ticket is for another event${t ? `: ${t}` : ""}.`,
-      close: "Close", unpaid: "⛔ NOT PAID", claimed: (w, by) => `⛔ ALREADY CLAIMED${w ? ` · ${w} by ${by}` : ""}`,
-      done: "✅ DONE: checked in and item handed over", valid: "✅ VALID · NOT CLAIMED YET",
+      close: "Close", unpaid: "⛔ NOT PAID", claimed: (w, by) => `⛔ ALREADY CLAIMED${w ? ` · ${w} by ${by}` : ""}`, claimedIn: (w, by) => `⛔ ALREADY CHECKED IN${w ? ` · ${w} by ${by}` : ""}`,
+      done: "✅ DONE: checked in and item handed over", valid: "✅ VALID · NOT CLAIMED YET", doneIn: "✅ CHECKED IN", validIn: "✅ VALID · NOT CHECKED IN YET",
       size: "Size", changedFrom: (s, w, by) => `Changed from ${s} · ${w} (${by})`, checkedIn: "Checked in", yes: "Yes", no: "Not yet",
       item: "T-shirt / pack", handed: "Handed over", notCollected: "Not collected yet",
       markIn: "Check in", giveItem: "Hand over item", giveAll: "Hand over all", changeSize: "Change size",
@@ -43,8 +43,8 @@
       badEmail: "Sila masukkan emel yang sah.", badCode: "Kod salah atau sudah tamat tempoh.",
       noAccess: "Akaun ini tiada akses kaunter untuk mana-mana acara. Minta AJK VCM tambah emel anda sebagai penganjur.",
       viewOnly: " · lihat sahaja", notFound: "Tiket tidak dijumpai.", otherEvent: (t) => `Tiket ini untuk acara lain${t ? `: ${t}` : ""}.`,
-      close: "Tutup", unpaid: "⛔ BELUM DIBAYAR", claimed: (w, by) => `⛔ SUDAH DITUNTUT${w ? ` · ${w} oleh ${by}` : ""}`,
-      done: "✅ SELESAI: hadir dan baju diserahkan", valid: "✅ SAH · BELUM DITUNTUT",
+      close: "Tutup", unpaid: "⛔ BELUM DIBAYAR", claimed: (w, by) => `⛔ SUDAH DITUNTUT${w ? ` · ${w} oleh ${by}` : ""}`, claimedIn: (w, by) => `⛔ SUDAH HADIR${w ? ` · ${w} oleh ${by}` : ""}`,
+      done: "✅ SELESAI: hadir dan baju diserahkan", valid: "✅ SAH · BELUM DITUNTUT", doneIn: "✅ SUDAH HADIR", validIn: "✅ SAH · BELUM HADIR",
       size: "Saiz baju", changedFrom: (s, w, by) => `Ditukar dari ${s} · ${w} (${by})`, checkedIn: "Hadir", yes: "Ya", no: "Belum",
       item: "Baju", handed: "Diserahkan", notCollected: "Belum diambil",
       markIn: "Tanda hadir", giveItem: "Serah baju", giveAll: "Serah semua", changeSize: "Tukar saiz",
@@ -266,11 +266,12 @@
       card.innerHTML = `<div class="ct-badge">⛔ ${esc(error)}</div><div class="form-actions"><button class="btn" type="button" data-close>${tr("close")}</button></div>`;
     } else {
       const paid = t.status === "paid";
-      const allDone = t.checked_in_at && t.shirt_collected_at;
+      const entry = t.shirt_size === "Entry";  // registration only: check-in, no item
+      const allDone = entry ? !!t.checked_in_at : t.checked_in_at && t.shirt_collected_at;
       const state = !paid ? ["is-bad", tr("unpaid")]
-        : t.already ? ["is-bad", tr("claimed", t.shirt_collected_at ? time(t.shirt_collected_at) : "", t.shirt_collected_by)]
-        : allDone ? ["is-done", tr("done")]
-        : ["is-ok", tr("valid")];
+        : t.already ? ["is-bad", entry ? tr("claimedIn", time(t.checked_in_at), t.checked_in_by) : tr("claimed", t.shirt_collected_at ? time(t.shirt_collected_at) : "", t.shirt_collected_by)]
+        : allDone ? ["is-done", tr(entry ? "doneIn" : "done")]
+        : ["is-ok", tr(entry ? "validIn" : "valid")];
       card.className = `panel ct-card ${state[0]}`;
       const can = paid && current.can_work;
       card.innerHTML = `
@@ -279,14 +280,14 @@
         <h2>${esc(t.full_name)}</h2>
         <p class="muted">${esc(t.phone)} · ${esc([t.moto_type, t.moto_model].filter((v) => v && v !== "-").join(" "))}</p>
         <dl class="ticket__rows">
-          <div><dt>${tr("size")}</dt><dd class="ct-size">${esc(t.shirt_size)}${t.size_note ? `<div class="muted" style="font-size:.85rem">${esc(t.size_note)}</div>` : ""}${t.size_changed_from && t.size_changed_from !== t.shirt_size ? `<div class="ct-size-changed">${esc(tr("changedFrom", t.size_changed_from, time(t.size_changed_at), t.size_changed_by || ""))}</div>` : ""}</dd></div>
+          <div${entry ? " hidden" : ""}><dt>${tr("size")}</dt><dd class="ct-size">${esc(t.shirt_size)}${t.size_note ? `<div class="muted" style="font-size:.85rem">${esc(t.size_note)}</div>` : ""}${t.size_changed_from && t.size_changed_from !== t.shirt_size ? `<div class="ct-size-changed">${esc(tr("changedFrom", t.size_changed_from, time(t.size_changed_at), t.size_changed_by || ""))}</div>` : ""}</dd></div>
           <div><dt>${tr("checkedIn")}</dt><dd>${t.checked_in_at ? `${tr("yes")} · ${esc(time(t.checked_in_at))} (${esc(t.checked_in_by || "")})` : tr("no")}</dd></div>
-          <div><dt>${tr("item")}</dt><dd>${t.shirt_collected_at ? `${tr("handed")} · ${esc(time(t.shirt_collected_at))} (${esc(t.shirt_collected_by || "")})` : tr("notCollected")}</dd></div>
+          <div${entry ? " hidden" : ""}><dt>${tr("item")}</dt><dd>${t.shirt_collected_at ? `${tr("handed")} · ${esc(time(t.shirt_collected_at))} (${esc(t.shirt_collected_by || "")})` : tr("notCollected")}</dd></div>
         </dl>
         <div class="form-actions">
-          ${can && !t.checked_in_at ? `<button class="btn btn--line" type="button" data-act="checkin">${tr("markIn")}</button>` : ""}
-          ${can && !t.shirt_collected_at ? `<button class="btn btn--line" type="button" data-act="shirt">${tr("giveItem")}</button>` : ""}
-          ${can && !t.checked_in_at && !t.shirt_collected_at ? `<button class="btn btn--mint" type="button" data-act="both">${tr("giveAll")}</button>` : ""}
+          ${can && !t.checked_in_at ? `<button class="btn ${entry ? "btn--mint" : "btn--line"}" type="button" data-act="checkin">${tr("markIn")}</button>` : ""}
+          ${can && !entry && !t.shirt_collected_at ? `<button class="btn btn--line" type="button" data-act="shirt">${tr("giveItem")}</button>` : ""}
+          ${can && !entry && !t.checked_in_at && !t.shirt_collected_at ? `<button class="btn btn--mint" type="button" data-act="both">${tr("giveAll")}</button>` : ""}
           ${paid && sizeOptions ? `<button class="btn btn--line" type="button" data-resize>${tr("changeSize")}</button>` : ""}
           <button class="btn ${can && !allDone ? "btn--line" : ""}" type="button" data-close>${tr("close")}</button>
         </div>
@@ -410,7 +411,9 @@
     $("#ct-results").innerHTML = (data || []).map((r) => `
       <li><button type="button" class="ct-row" data-code="${esc(r.ticket_code)}">
         <span><strong>${esc(r.full_name)}</strong><span class="muted"> · ${esc(r.order_no)} · ${esc(r.phone)}</span></span>
-        <span class="pill ${r.shirt_collected_at ? "pill--active" : "pill--new"}">${esc(r.shirt_size)}${r.size_note ? ` (${esc(r.size_note)})` : ""} · ${r.shirt_collected_at ? tr("collected") : tr("notYet")}</span>
+        ${r.shirt_size === "Entry"
+          ? `<span class="pill ${r.checked_in_at ? "pill--active" : "pill--new"}">${r.checked_in_at ? tr("checkedIn") : tr("notYet")}</span>`
+          : `<span class="pill ${r.shirt_collected_at ? "pill--active" : "pill--new"}">${esc(r.shirt_size)}${r.size_note ? ` (${esc(r.size_note)})` : ""} · ${r.shirt_collected_at ? tr("collected") : tr("notYet")}</span>`}
       </button></li>`).join("") || `<li class="muted">${tr("noMatch")}</li>`;
   }
   $("#ct-results").addEventListener("click", (e) => { const b = e.target.closest("[data-code]"); if (b) openTicket(b.dataset.code); });
