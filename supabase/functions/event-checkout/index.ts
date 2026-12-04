@@ -9,11 +9,17 @@
 // database decides whether the member qualifies (active on the event date,
 // profile complete, one member-price order per event).
 //
+// Events with payment_gateway = 'billplz' (SQL 024) get a Billplz bill on
+// VCM's Billplz account instead.
+//
 // Secrets (Dashboard -> Edge Functions -> Secrets):
 //   EVENT_TOYYIBPAY_<NAME>  the organiser's ToyyibPay user secret key; the
 //                           events row names which secret to use
 //   TOYYIBPAY_BASE_URL      https://toyyibpay.com (live) or https://dev.toyyibpay.com
 //   SITE_URL                https://vespaclubmalaysia.com
+//   BILLPLZ_API_KEY, BILLPLZ_BASE_URL       (same as membership payments)
+//   BILLPLZ_EVENT_COLLECTION_ID (optional)  collection for event tickets;
+//                           BILLPLZ_COLLECTION_ID is used when it is not set
 // SUPABASE_URL and the project keys are provided by Supabase automatically.
 
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
@@ -38,6 +44,15 @@ function firstKey(...names: string[]): string {
 const SERVICE_KEY = firstKey("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY", "VCM_SECRET_KEY");
 const TP_BASE = (Deno.env.get("TOYYIBPAY_BASE_URL") ?? "https://dev.toyyibpay.com").replace(/\/+$/, "");
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://vespaclubmalaysia.com").replace(/\/+$/, "");
+const BP_KEY = Deno.env.get("BILLPLZ_API_KEY") ?? "";
+const BP_BASE = (Deno.env.get("BILLPLZ_BASE_URL") ?? "").replace(/\/+$/, "").replace(/\/api$/, "");
+const BP_COLLECTION = Deno.env.get("BILLPLZ_EVENT_COLLECTION_ID") || Deno.env.get("BILLPLZ_COLLECTION_ID") || "";
+const bpAuth = () => "Basic " + btoa(`${BP_KEY}:`);
+function bpMobile(phone: string | null): string {
+  let d = String(phone ?? "").replace(/\D/g, "");
+  if (d.startsWith("0")) d = "6" + d;
+  return /^601\d{8,9}$/.test(d) ? d : "";
+}
 
 const ALLOWED_ORIGINS = new Set([
   SITE_URL,
@@ -78,15 +93,16 @@ Deno.serve(async (req) => {
   const service = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
   const { data: event, error: eventError } = await service
     .from("events")
-    .select("id, title, venue, bill_name, toyyibpay_secret_name, toyyibpay_category_code, payment_channel")
+    .select("id, title, venue, bill_name, toyyibpay_secret_name, toyyibpay_category_code, payment_channel, payment_gateway")
     .eq("id", eventId)
     .maybeSingle();
   if (eventError) return json(req, 500, { error: "Could not load the event." });
   if (!event) return json(req, 404, { error: "Unknown event." });
 
+  const useBillplz = event.payment_gateway === "billplz";
   const secretName = event.toyyibpay_secret_name ?? "";
   const tpSecret = /^EVENT_TOYYIBPAY_[A-Z0-9_]{1,40}$/.test(secretName) ? Deno.env.get(secretName) ?? "" : "";
-  if (!tpSecret || !event.toyyibpay_category_code) {
+  if (useBillplz ? !BP_KEY || !BP_BASE || !BP_COLLECTION : !tpSecret || !event.toyyibpay_category_code) {
     return json(req, 503, { error: "Ticket payment is not open yet. Please try again later." });
   }
 
@@ -118,11 +134,53 @@ Deno.serve(async (req) => {
   if (orderError || !order) return json(req, 400, { error: orderError?.message ?? "Could not create the order." });
 
   const ticketUrl = `${SITE_URL}/acara/tiket.html?code=${order.ticket_code}`;
+  // Registration-only events (size "Entry") have no T-shirt size to show on the bill.
+  const what = order.shirt_size === "Entry" ? "Pendaftaran" : `Saiz baju ${order.shirt_size}`;
+
+  if (useBillplz) {
+    const bp = new URLSearchParams({
+      collection_id: BP_COLLECTION,
+      email: order.email,
+      name: String(order.full_name).slice(0, 255),
+      amount: String(order.amount_cents), // in sen
+      description: `${event.title} · ${what}`.slice(0, 200),
+      callback_url: `${SUPABASE_URL}/functions/v1/event-callback`,
+      redirect_url: ticketUrl,
+      reference_1_label: "Order",
+      reference_1: order.id,
+      reference_2_label: "Event",
+      reference_2: String(event.title).slice(0, 120),
+      deliver: "false",
+    });
+    const mobile = bpMobile(order.phone);
+    if (mobile) bp.set("mobile", mobile);
+    let bill: { id?: string; url?: string } = {};
+    let bpRaw = "";
+    try {
+      const res = await fetch(`${BP_BASE}/api/v3/bills`, { method: "POST", headers: { Authorization: bpAuth() }, body: bp });
+      bpRaw = await res.text();
+      if (res.ok) bill = JSON.parse(bpRaw);
+    } catch (err) {
+      bpRaw = String(err);
+    }
+    if (!bill.id || !bill.url) {
+      console.error("Billplz create bill failed", eventId, bpRaw.slice(0, 300));
+      await service.rpc("event_mark_failed", { p_order: order.id });
+      return json(req, 502, { error: "Could not start the payment. Please try again in a few minutes." });
+    }
+    const { error: bpSave } = await service.from("event_orders").update({ bill_code: bill.id, provider: "billplz" }).eq("id", order.id);
+    if (bpSave) {
+      console.error("Could not save Billplz bill", bpSave.message);
+      return json(req, 500, { error: "Could not start the payment. Please try again." });
+    }
+    return json(req, 200, { url: bill.url, ticket: order.ticket_code });
+  }
+
   const form = new URLSearchParams({
     userSecretKey: tpSecret,
     categoryCode: event.toyyibpay_category_code,
     billName: event.bill_name.slice(0, 30),
-    billDescription: `${event.title} · Saiz baju ${order.shirt_size}`.slice(0, 100),
+    billDescription: `${event.title} · ${what}`.slice(0, 100),
     billPriceSetting: "1",
     billPayorInfo: "1",
     billAmount: String(order.amount_cents),

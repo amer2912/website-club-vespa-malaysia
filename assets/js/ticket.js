@@ -12,7 +12,8 @@
   const fmtDate = (d) => new Date(`${d}T00:00:00+08:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
   const params = new URLSearchParams(location.search);
   const code = (params.get("code") || "").toLowerCase();
-  const billcode = params.get("billcode");
+  // ToyyibPay returns ?billcode=..., Billplz returns ?billplz[id]=...
+  const billcode = params.get("billcode") || params.get("billplz[id]");
   const done = () => { $("#tk-loading").hidden = true; };
   const PACK_EVENTS = new Set(["vespa-day-2026"]);
 
@@ -20,7 +21,7 @@
   if (!cfg.url || !cfg.anonKey || !window.supabase?.createClient) { done(); note("Tickets are not available yet.", "error"); return; }
   const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false } });
   // Keep only the ticket code in the address bar (drop the payment details).
-  if (billcode || params.get("status_id")) history.replaceState(null, "", `${location.pathname}?code=${code}`);
+  if (billcode || params.get("status_id") || params.has("billplz[paid]")) history.replaceState(null, "", `${location.pathname}?code=${code}`);
 
   async function load() {
     const { data, error } = await sb.rpc("event_ticket", { p_code: code });
