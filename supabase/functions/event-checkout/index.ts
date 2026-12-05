@@ -20,6 +20,9 @@
 //   BILLPLZ_API_KEY, BILLPLZ_BASE_URL       (same as membership payments)
 //   BILLPLZ_EVENT_COLLECTION_ID (optional)  collection for event tickets;
 //                           BILLPLZ_COLLECTION_ID is used when it is not set
+//   CHIP_SECRET_KEY, CHIP_BRAND_ID  for events with payment_gateway = 'chip'
+//                           (SQL 025); CHIP_BASE_URL defaults to
+//                           https://gate.chip-in.asia/api/v1
 // SUPABASE_URL and the project keys are provided by Supabase automatically.
 
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
@@ -48,6 +51,15 @@ const BP_KEY = Deno.env.get("BILLPLZ_API_KEY") ?? "";
 const BP_BASE = (Deno.env.get("BILLPLZ_BASE_URL") ?? "").replace(/\/+$/, "").replace(/\/api$/, "");
 const BP_COLLECTION = Deno.env.get("BILLPLZ_EVENT_COLLECTION_ID") || Deno.env.get("BILLPLZ_COLLECTION_ID") || "";
 const bpAuth = () => "Basic " + btoa(`${BP_KEY}:`);
+const CHIP_KEY = Deno.env.get("CHIP_SECRET_KEY") ?? "";
+const CHIP_BRAND = Deno.env.get("CHIP_BRAND_ID") ?? "";
+const CHIP_BASE = (Deno.env.get("CHIP_BASE_URL") ?? "https://gate.chip-in.asia/api/v1").replace(/\/+$/, "");
+// CHIP wants "<country code> <number>", e.g. "+60 123456789".
+function chipPhone(phone: string | null): string {
+  let d = String(phone ?? "").replace(/\D/g, "");
+  if (d.startsWith("0")) d = "60" + d.slice(1);
+  return /^601\d{8,9}$/.test(d) ? `+60 ${d.slice(2)}` : "";
+}
 function bpMobile(phone: string | null): string {
   let d = String(phone ?? "").replace(/\D/g, "");
   if (d.startsWith("0")) d = "6" + d;
@@ -100,9 +112,10 @@ Deno.serve(async (req) => {
   if (!event) return json(req, 404, { error: "Unknown event." });
 
   const useBillplz = event.payment_gateway === "billplz";
+  const useChip = event.payment_gateway === "chip";
   const secretName = event.toyyibpay_secret_name ?? "";
   const tpSecret = /^EVENT_TOYYIBPAY_[A-Z0-9_]{1,40}$/.test(secretName) ? Deno.env.get(secretName) ?? "" : "";
-  if (useBillplz ? !BP_KEY || !BP_BASE || !BP_COLLECTION : !tpSecret || !event.toyyibpay_category_code) {
+  if (useChip ? !CHIP_KEY || !CHIP_BRAND : useBillplz ? !BP_KEY || !BP_BASE || !BP_COLLECTION : !tpSecret || !event.toyyibpay_category_code) {
     return json(req, 503, { error: "Ticket payment is not open yet. Please try again later." });
   }
 
@@ -136,6 +149,49 @@ Deno.serve(async (req) => {
   const ticketUrl = `${SITE_URL}/acara/tiket.html?code=${order.ticket_code}`;
   // Registration-only events (size "Entry") have no T-shirt size to show on the bill.
   const what = order.shirt_size === "Entry" ? "Pendaftaran" : `Saiz baju ${order.shirt_size}`;
+
+  if (useChip) {
+    // CHIP Collect: POST /purchases/ (price in sen). Redirects and the callback
+    // sit at the top level of the body, not inside "purchase".
+    const payload = {
+      brand_id: CHIP_BRAND,
+      reference: order.id,
+      client: { email: order.email, full_name: String(order.full_name).slice(0, 128), ...(chipPhone(order.phone) ? { phone: chipPhone(order.phone) } : {}) },
+      purchase: {
+        currency: "MYR",
+        products: [{ name: `${event.title} · ${what}`.slice(0, 256), price: order.amount_cents, quantity: "1" }],
+      },
+      success_redirect: ticketUrl,
+      failure_redirect: ticketUrl,
+      cancel_redirect: ticketUrl,
+      success_callback: `${SUPABASE_URL}/functions/v1/event-callback`,
+      send_receipt: true,
+    };
+    let purchase: { id?: string; checkout_url?: string } = {};
+    let chipRaw = "";
+    try {
+      const res = await fetch(`${CHIP_BASE}/purchases/`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${CHIP_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      chipRaw = await res.text();
+      if (res.ok) purchase = JSON.parse(chipRaw);
+    } catch (err) {
+      chipRaw = String(err);
+    }
+    if (!purchase.id || !purchase.checkout_url) {
+      console.error("CHIP create purchase failed", eventId, chipRaw.slice(0, 300));
+      await service.rpc("event_mark_failed", { p_order: order.id });
+      return json(req, 502, { error: "Could not start the payment. Please try again in a few minutes." });
+    }
+    const { error: chipSave } = await service.from("event_orders").update({ bill_code: purchase.id, provider: "chip" }).eq("id", order.id);
+    if (chipSave) {
+      console.error("Could not save CHIP purchase", chipSave.message);
+      return json(req, 500, { error: "Could not start the payment. Please try again." });
+    }
+    return json(req, 200, { url: purchase.checkout_url, ticket: order.ticket_code });
+  }
 
   if (useBillplz) {
     const bp = new URLSearchParams({

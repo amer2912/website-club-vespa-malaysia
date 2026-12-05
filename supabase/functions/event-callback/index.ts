@@ -13,8 +13,14 @@
 // confirmed with the Billplz API instead: Billplz posts { id } here as its
 // callback, and the ticket page sends the bill id from the Billplz redirect.
 //
+// Orders paid through CHIP (provider = 'chip', SQL 025) are confirmed with
+// GET /purchases/{id}/ on the CHIP API: CHIP posts the purchase (JSON, with
+// its id) to this URL as the success callback, and the ticket page sends the
+// ticket code (CHIP's redirect adds no purchase id).
+//
 // Secrets: TOYYIBPAY_BASE_URL (same as event-checkout); BILLPLZ_API_KEY and
-// BILLPLZ_BASE_URL for Billplz orders.
+// BILLPLZ_BASE_URL for Billplz orders; CHIP_SECRET_KEY (and optional
+// CHIP_BASE_URL) for CHIP orders.
 
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
@@ -39,6 +45,9 @@ const SERVICE_KEY = firstKey("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY"
 const TP_BASE = (Deno.env.get("TOYYIBPAY_BASE_URL") ?? "https://dev.toyyibpay.com").replace(/\/+$/, "");
 const BP_KEY = Deno.env.get("BILLPLZ_API_KEY") ?? "";
 const BP_BASE = (Deno.env.get("BILLPLZ_BASE_URL") ?? "").replace(/\/+$/, "").replace(/\/api$/, "");
+const CHIP_KEY = Deno.env.get("CHIP_SECRET_KEY") ?? "";
+const CHIP_BASE = (Deno.env.get("CHIP_BASE_URL") ?? "https://gate.chip-in.asia/api/v1").replace(/\/+$/, "");
+type ChipPurchase = { id?: string; status?: string; reference?: string; payment?: { amount?: number } | null; purchase?: { total?: number } };
 type BillplzBill = { id?: string; paid?: boolean; state?: string; paid_amount?: number; amount?: number; reference_1?: string };
 
 const CORS = {
@@ -94,6 +103,42 @@ Deno.serve(async (req) => {
   if (order.status === "paid") return reply(200, { status: "paid" });
   const billCode: string = order.bill_code ?? "";
   if (!billCode) return reply(200, { status: order.status }); // payment page was never opened
+
+  if (order.provider === "chip") {
+    if (!CHIP_KEY) return reply(500, { error: "CHIP is not set up." });
+    let p: ChipPurchase = {};
+    try {
+      const res = await fetch(`${CHIP_BASE}/purchases/${encodeURIComponent(billCode)}/`, {
+        headers: { Authorization: `Bearer ${CHIP_KEY}` },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      p = await res.json();
+    } catch (err) {
+      console.error("CHIP get purchase failed", billCode, String(err));
+      return reply(502, { error: "Could not confirm with CHIP" });
+    }
+    if (["paid", "cleared", "settled"].includes(p.status ?? "")) {
+      if (p.reference && p.reference !== order.id) {
+        console.error("Reference mismatch", billCode);
+        return reply(409, { error: "Reference mismatch" });
+      }
+      const { error } = await service.rpc("event_mark_paid", {
+        p_order: order.id,
+        p_provider_ref: `chip:${billCode}`,
+        p_amount_cents: Number(p.payment?.amount ?? p.purchase?.total ?? 0),
+      });
+      if (error) {
+        console.error("event_mark_paid failed", error.message);
+        return reply(500, { error: "Could not confirm the ticket" });
+      }
+      return reply(200, { status: "paid" });
+    }
+    if (["cancelled", "expired"].includes(p.status ?? "")) {
+      await service.rpc("event_mark_failed", { p_order: order.id });
+      return reply(200, { status: "failed" });
+    }
+    return reply(200, { status: "pending" });
+  }
 
   if (order.provider === "billplz") {
     if (!BP_KEY || !BP_BASE) return reply(500, { error: "Billplz is not set up." });
