@@ -152,7 +152,10 @@ Deno.serve(async (req) => {
 
   if (useChip) {
     // CHIP Collect: POST /purchases/ (price in sen). Redirects and the callback
-    // sit at the top level of the body, not inside "purchase".
+    // sit at the top level of the body, not inside "purchase". A failed or
+    // cancelled payment goes back to the event page with a clear message
+    // (not to the ticket page, which would show "waiting for payment").
+    const eventPage = `${SITE_URL}/acara/${eventId === "isd-2026" ? "isd2026" : eventId}.html`;
     const payload = {
       brand_id: CHIP_BRAND,
       reference: order.id,
@@ -160,10 +163,11 @@ Deno.serve(async (req) => {
       purchase: {
         currency: "MYR",
         products: [{ name: `${event.title} · ${what}`.slice(0, 256), price: order.amount_cents, quantity: "1" }],
+        notes: `Tiket & kod QR anda / Your ticket and QR code: ${ticketUrl}`,
       },
       success_redirect: ticketUrl,
-      failure_redirect: ticketUrl,
-      cancel_redirect: ticketUrl,
+      failure_redirect: `${eventPage}?bayaran=gagal&tiket=${order.ticket_code}#buy`,
+      cancel_redirect: `${eventPage}?bayaran=batal&tiket=${order.ticket_code}#buy`,
       success_callback: `${SUPABASE_URL}/functions/v1/event-callback`,
       send_receipt: true,
     };
@@ -190,7 +194,9 @@ Deno.serve(async (req) => {
       console.error("Could not save CHIP purchase", chipSave.message);
       return json(req, 500, { error: "Could not start the payment. Please try again." });
     }
-    return json(req, 200, { url: purchase.checkout_url, ticket: order.ticket_code });
+    // Open on FPX online banking (most buyers are on a phone; DuitNow QR stays available as a tab).
+    const checkout = purchase.checkout_url.includes("?") ? `${purchase.checkout_url}&active=fpx` : `${purchase.checkout_url}?active=fpx`;
+    return json(req, 200, { url: checkout, ticket: order.ticket_code });
   }
 
   if (useBillplz) {

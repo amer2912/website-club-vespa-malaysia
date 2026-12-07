@@ -1,6 +1,6 @@
 /* =========================================================
    Vespa Club Malaysia: event ticket page (acara/tiket.html)
-   Opened from the ToyyibPay return link or the receipt email.
+   Opened from the payment gateway return link or the receipt email.
    The secret code in the address is the ticket; the QR code
    holds the same link for the counter to scan.
    ========================================================= */
@@ -75,7 +75,7 @@
     else if (t.status === "failed") note("The payment was not completed, so no ticket was issued. No money was taken. You can buy again on the event page.", "error");
   }
 
-  // Ask the server to check this ticket's bill with ToyyibPay again. Uses the
+  // Ask the server to check this ticket's bill with the payment gateway again. Uses the
   // bill code when just back from paying, otherwise the ticket code, so an
   // unpaid ticket opened later still picks up a payment that went through.
   const recheck = () => sb.functions.invoke("event-callback", { body: billcode ? { billcode } : { code } }).catch(() => null);
@@ -90,7 +90,7 @@
     render(t);
     // FPX banks can take a minute or two to confirm: keep checking for about 2 minutes.
     for (let i = 0; t.status === "pending" && i < 16; i++) {
-      note("Confirming your payment with ToyyibPay… · Mengesahkan bayaran anda…", "info");
+      note("Confirming your payment… · Mengesahkan bayaran anda…", "info");
       await wait(i < 6 ? 4000 : 10000);
       await recheck();
       t = (await load()) || t;
