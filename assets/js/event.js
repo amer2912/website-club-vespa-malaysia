@@ -28,6 +28,23 @@
   const last = store.get(`vcm-ticket-${eventId}`);
   if (last && /^[0-9a-f]{32}$/.test(last)) { $("#my-ticket").href = `tiket.html?code=${last}`; $("#my-ticket").hidden = false; }
 
+  // Back from the payment page after a failed or cancelled payment (CHIP).
+  const back = new URLSearchParams(location.search);
+  const result = back.get("bayaran");
+  if (result === "gagal" || result === "batal") {
+    const tk = back.get("tiket");
+    const ticketLink = tk && /^[0-9a-f]{32}$/.test(tk) ? `tiket.html?code=${tk}` : "";
+    setTimeout(() => {
+      msg.className = "notice notice--warn"; msg.hidden = false;
+      msg.innerHTML = (result === "gagal"
+        ? "<strong>The payment did not go through.</strong> No money was taken. Please try again, or choose another bank. · <strong>Bayaran tidak berjaya.</strong> Tiada wang ditolak. Sila cuba lagi atau pilih bank lain."
+        : "<strong>The payment was cancelled.</strong> No money was taken. You can register again below. · <strong>Bayaran dibatalkan.</strong> Tiada wang ditolak. Anda boleh daftar semula di bawah.")
+        + (ticketLink ? ` <a href="${ticketLink}">Money taken from your account? Check this order · Wang ditolak? Semak tempahan ini</a>` : "");
+      $("#buy")?.scrollIntoView({ block: "start" });
+    }, 0);
+    history.replaceState(null, "", location.pathname + "#buy");
+  }
+
   const setClosed = (text) => {
     note($("#ev-closed"), text, "warn");
     [...form.elements].forEach((el) => { el.disabled = true; });
