@@ -248,6 +248,174 @@
         "klasik"
       ],
       "services": "Classic Vespa restoration, servicing, modifications, spare parts and technical advice. Walk-ins welcome, no appointment needed · Restorasi, servis, modifikasi dan alat ganti Vespa klasik. Walk-in dialu-alukan"
+    },
+    {
+      "name": "Hup Seng Bikers Sdn Bhd",
+      "state": "Kuala Lumpur",
+      "area": "Setapak",
+      "address": "418, Jalan Pahang, Setapak, 53000 Kuala Lumpur",
+      "hours": [
+        "9:00 am – 7:00 pm"
+      ],
+      "phone": "03-4023 2881",
+      "whatsapp": false,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Motoplex Petaling Jaya",
+      "state": "Selangor",
+      "area": "Seksyen 13, Petaling Jaya",
+      "address": "Ground Floor P-G-2, Tower B, Pacific Towers, Jalan 13/6, Seksyen 13, 46200 Petaling Jaya, Selangor",
+      "hours": [
+        "9:00 am – 7:00 pm"
+      ],
+      "phone": "018-242 8292",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Motoplex Sungai Buloh",
+      "state": "Selangor",
+      "area": "Bukit Rahman Putra, Sungai Buloh",
+      "address": "4, Jalan BRP 1/6, Bukit Rahman Putra, 47000 Sungai Buloh, Selangor",
+      "hours": [
+        "9:00 am – 7:00 pm"
+      ],
+      "phone": "012-686 1768",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Motoplex Butterworth",
+      "state": "Pulau Pinang",
+      "area": "Auto-City Juru, Perai",
+      "address": "1681 G1–G2, Jalan Perusahaan, Auto-City Juru, 13600 Perai, Pulau Pinang",
+      "hours": [
+        "9:00 am – 7:00 pm"
+      ],
+      "phone": "04-504 1881",
+      "whatsapp": false,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Vespa Penang (Sin Sum Sun Motor)",
+      "state": "Pulau Pinang",
+      "area": "George Town",
+      "address": "96, Jalan Irving, 10400 George Town, Pulau Pinang",
+      "hours": [
+        "9:00 am – 6:30 pm"
+      ],
+      "phone": "016-665 8875",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Motoplex Johor Bahru",
+      "state": "Johor",
+      "area": "Stulang Laut, Johor Bahru",
+      "address": "69, Jalan Ibrahim Sultan, Taman Stulang Laut, 80300 Johor Bahru, Johor",
+      "hours": [
+        "9:00 am – 7:00 pm"
+      ],
+      "phone": "07-221 0023",
+      "whatsapp": false,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Vespa Aprilia Skudai",
+      "state": "Johor",
+      "area": "Taman Sri Pulai, Skudai",
+      "address": "33, Jalan Pakis 1, Taman Sri Pulai, 81110 Johor Bahru, Johor",
+      "hours": [
+        "10:00 am – 7:00 pm"
+      ],
+      "phone": "07-527 1809",
+      "whatsapp": false,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Vespa Ipoh",
+      "state": "Perak",
+      "area": "Bazar Ipoh, Medan Gopeng",
+      "address": "Lot R23, Aras 1, Bazar Ipoh, Jalan Sultan Idris Shah, Medan Gopeng, 31350 Ipoh, Perak",
+      "hours": [
+        "10:00 am – 7:00 pm"
+      ],
+      "phone": "017-247 7908",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "541 Synergy",
+      "state": "Kuala Lumpur",
+      "area": "Kampung Attap",
+      "address": "76G, Jalan Talalla, Kampung Attap, 50460 Kuala Lumpur",
+      "hours": [
+        "9:00 am – 6:30 pm"
+      ],
+      "phone": "013-663 1541",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Vespa Planet",
+      "state": "Kuala Lumpur",
+      "area": "Gombak Batu 6",
+      "address": "Lot 7A & 8A, Jalan Kenangan Utama, Gombak Batu 6, Taman Kenangan, 53100 Kuala Lumpur",
+      "hours": [
+        "10:00 am – 7:00 pm"
+      ],
+      "phone": "010-792 9966",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Vespa Aprilia Kelantan (K Sepuluh Motor)",
+      "state": "Kelantan",
+      "area": "Jalan Tok Guru, Kota Bharu",
+      "address": "Lot PT 1561 & 1562, Tingkat Bawah, Jalan Tok Guru, 15200 Kota Bharu, Kelantan",
+      "hours": [
+        "10:00 am – 7:00 pm"
+      ],
+      "phone": "016-219 3031",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
+    },
+    {
+      "name": "Vespa Kuching",
+      "state": "Sarawak",
+      "area": "Batu 5, Jalan Penrissen",
+      "address": "SL 40, KNLD, Hakka Avenue Estate, Lorong Ketek 1B, Batu 5, Jalan Penrissen, 93250 Kuching, Sarawak",
+      "hours": [
+        "8:00 am – 6:00 pm"
+      ],
+      "phone": "010-979 7449",
+      "whatsapp": true,
+      "types": [
+        "moden"
+      ]
     }
   ]
 }
