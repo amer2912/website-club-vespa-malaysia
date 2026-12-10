@@ -416,6 +416,22 @@
       "types": [
         "moden"
       ]
+    },
+    {
+      "name": "Wan Scootershop",
+      "state": "Kuala Lumpur",
+      "area": "Kampung Tengah Lembah, Gombak",
+      "address": "Jalan Tengah 7, Kampung Tengah Lembah, Gombak, Kuala Lumpur",
+      "hours": [
+        "Monday – Saturday: 12:00 pm – 6:00 pm",
+        "Sunday: closed · Ahad: tutup"
+      ],
+      "phone": "017-678 2829",
+      "whatsapp": true,
+      "types": [
+        "klasik"
+      ],
+      "services": "Classic Vespa specialist: engine modification, bodywork, paintwork, parts. Walk-ins welcome · Pakar Vespa klasik: modifikasi enjin, bodywork, cat, alat ganti. Walk-in dialu-alukan"
     }
   ]
 }
