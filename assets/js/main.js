@@ -70,6 +70,15 @@ const EVENTS = [
     summary: "A Sunday by the river, 12 PM to 6 PM: barbecue, river dip and time with the Vespa community, plus the Anugerah Seri Setia VCM and a lucky draw. RM30, or RM20 for VCM members, food and entry included. Open to classic and modern Vespa owners; 150 places only.",
   },
   {
+    title: "Monsoon Ride to Setiu",
+    subtitle: "Musim Ubi",
+    date: "2026-12-26",
+    place: "Dataran Rhu Sepuluh, Setiu, Terengganu",
+    image: "assets/img/events/monsoon-ride-setiu-2026.jpg",
+    whatsapp: "019-952 2431",
+    summary: "A monsoon-season ride to the coast of Setiu with Terengganu Klasik and Vespa Club Malaysia: culture, festival and gathering at Dataran Rhu Sepuluh. Person in charge: Abdul Kadir, WhatsApp 019-952 2431.",
+  },
+  {
     title: "Two Wheel Gusto × Motor Muter",
     subtitle: "Ride · Camp · Brotherhood",
     date: "2027-01-15",
