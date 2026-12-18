@@ -79,6 +79,16 @@ const EVENTS = [
     summary: "A monsoon-season ride to the coast of Setiu with Terengganu Klasik and Vespa Club Malaysia: culture, festival and gathering at Dataran Rhu Sepuluh. Person in charge: Abdul Kadir, WhatsApp 019-952 2431.",
   },
   {
+    title: "Monsoon Calling VesRide & Camping",
+    subtitle: "by Vespa Samarahan",
+    date: "2027-01-09",
+    dateLabel: "9–10 January 2027",
+    place: "Pantai Tanjong Kembang, Kabong, Sarawak",
+    image: "assets/img/events/monsoon-calling-kabong-2027.jpg",
+    whatsapp: "019-808 3140",
+    summary: "A touring ride from Samarahan to the beach at Kabong over the new bridges, with camping, a beach dip, the Vespa Challenge, Rider Challenge (cash prizes) and a barbecue. Riders from Sabah are joining too. Food, campsite entry and rest area included; fee to be announced. Open to classic and modern Vespa, and other bikes are welcome. Enquiries: Joseph, WhatsApp 019-808 3140.",
+  },
+  {
     title: "Two Wheel Gusto × Motor Muter",
     subtitle: "Ride · Camp · Brotherhood",
     date: "2027-01-15",
