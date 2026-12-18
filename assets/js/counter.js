@@ -31,6 +31,8 @@
       noCamera: "The camera could not open. Allow camera access for this site, or use the Search tab.",
       badLink: "Not a valid ticket link or code.", collected: "Collected", notYet: "Not yet", noMatch: "No matches.",
       kPaid: "Paid tickets", kSales: "Total sales", kIn: "Checked in", kGiven: "Items handed over", both: "Both", noSales: "No sales yet.",
+      kMemPrice: "VCM members (member price)", kMemNormal: "VCM members (normal price)", kNonMem: "Non-members",
+      stMemPrice: "Member (member price)", stMemNormal: "Member (normal price)", stNonMem: "Non-member",
       lang: "Bahasa Melayu",
       wkName: "Please enter the buyer's name.", wkPhone: "Please enter a valid phone number.", wkSize: "Please choose a size.",
       wkPaid: "Tick the box to confirm the payment has been received.", wkSaving: "Saving…",
@@ -54,6 +56,8 @@
       noCamera: "Kamera tidak dapat dibuka. Benarkan akses kamera untuk laman ini, atau guna tab Cari.",
       badLink: "Pautan atau kod tiket tidak sah.", collected: "Diambil", notYet: "Belum", noMatch: "Tiada padanan.",
       kPaid: "Tiket dibayar", kSales: "Jumlah jualan", kIn: "Sudah hadir", kGiven: "Baju diserahkan", both: "Kedua-duanya", noSales: "Belum ada jualan.",
+      kMemPrice: "Ahli VCM (harga ahli)", kMemNormal: "Ahli VCM (harga biasa)", kNonMem: "Bukan ahli",
+      stMemPrice: "Ahli (harga ahli)", stMemNormal: "Ahli (harga biasa)", stNonMem: "Bukan ahli",
       lang: "English",
       wkName: "Sila isi nama pembeli.", wkPhone: "Sila isi nombor telefon yang sah.", wkSize: "Sila pilih saiz.",
       wkPaid: "Tandakan kotak untuk sahkan bayaran sudah diterima.", wkSaving: "Menyimpan…",
@@ -424,17 +428,36 @@
     paidRows = [];
     for (let from = 0; ; from += 1000) {
       const { data, error } = await sb.from("event_orders")
-        .select("order_no, full_name, phone, email, moto_type, moto_model, shirt_size, size_note, interests, amount_cents, paid_at, checked_in_at, checked_in_by, shirt_collected_at, shirt_collected_by")
+        .select("id, order_no, full_name, phone, email, moto_type, moto_model, shirt_size, size_note, interests, amount_cents, paid_at, checked_in_at, checked_in_by, shirt_collected_at, shirt_collected_by")
         .eq("event_id", current.id).eq("status", "paid").order("order_no").range(from, from + 999);
       if (error) { note(error.message, "error"); return; }
       paidRows.push(...(data || []));
       if (!data || data.length < 1000) break;
     }
+    // Member / non-member status of each paid order (SQL 026; skipped if not run yet).
+    const { data: ms, error: msError } = await sb.rpc("event_order_members", { p_event: current.id });
+    const byOrder = new Map((!msError && Array.isArray(ms) ? ms : []).map((x) => [x.order_id, x]));
+    const ST = { member_price: "stMemPrice", member_normal: "stMemNormal", non_member: "stNonMem" };
+    paidRows.forEach((r) => {
+      const x = byOrder.get(r.id);
+      r.member_status = x ? tr(ST[x.status] || "stNonMem") : "";
+      r.member_no = x?.member_no || "";
+      r._ms = x?.status || "";
+      r.rm = ((r.amount_cents || 0) / 100).toFixed(2);
+    });
     const n = paidRows.length;
     const cents = paidRows.reduce((s, r) => s + (r.amount_cents || 0), 0);
+    // Registration-only events (size "Entry") have no item to hand over.
+    const entryOnly = n > 0 && paidRows.every((r) => r.shirt_size === "Entry");
     const tiles = [
       [n, tr("kPaid")], [`RM${(cents / 100).toLocaleString("en-MY")}`, tr("kSales")],
-      [paidRows.filter((r) => r.checked_in_at).length, tr("kIn")], [paidRows.filter((r) => r.shirt_collected_at).length, tr("kGiven")],
+      [paidRows.filter((r) => r.checked_in_at).length, tr("kIn")],
+      ...(entryOnly ? [] : [[paidRows.filter((r) => r.shirt_collected_at).length, tr("kGiven")]]),
+      ...(byOrder.size ? [
+        [paidRows.filter((r) => r._ms === "member_price").length, tr("kMemPrice")],
+        [paidRows.filter((r) => r._ms === "member_normal").length, tr("kMemNormal")],
+        [paidRows.filter((r) => r._ms === "non_member").length, tr("kNonMem")],
+      ] : []),
     ];
     $("#ct-kpis").innerHTML = tiles.map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join("");
     const interest = {};
@@ -443,6 +466,8 @@
     $("#ct-interests").innerHTML = Object.entries(interest).map(([k, v]) => `<li><span>${esc(k)}</span><strong>${v}</strong></li>`).join("")
       + (Object.keys(interest).length >= 2 ? `<li><span>${tr("both")}</span><strong>${both}</strong></li>` : "");
     $("#ct-interests-wrap").hidden = !Object.keys(interest).length;
+    $("#ct-sizes").closest(".table-scroll").hidden = entryOnly;
+    $("#ct-sizes").closest(".table-scroll").previousElementSibling.hidden = entryOnly;
     const sizes = {};
     paidRows.forEach((r) => { const s = (sizes[r.shirt_size] ||= { paid: 0, got: 0 }); s.paid++; if (r.shirt_collected_at) s.got++; });
     const order = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "Custom"];
@@ -453,7 +478,7 @@
   const csvCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   $("#ct-csv").addEventListener("click", async () => {
     if (!paidRows.length) await loadSummary();
-    const cols = ["order_no", "full_name", "phone", "email", "moto_type", "moto_model", "shirt_size", "size_note", "interests", "paid_at", "checked_in_at", "checked_in_by", "shirt_collected_at", "shirt_collected_by"];
+    const cols = ["order_no", "full_name", "phone", "email", "member_status", "member_no", "rm", "moto_type", "moto_model", "shirt_size", "size_note", "interests", "paid_at", "checked_in_at", "checked_in_by", "shirt_collected_at", "shirt_collected_by"];
     const lines = [cols.join(",")].concat(paidRows.map((r) => cols.map((c) => csvCell(c === "interests" ? (r.interests || []).join("; ") : r[c])).join(",")));
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
