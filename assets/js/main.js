@@ -270,6 +270,15 @@ function renderEvents() {
   }
   const pa = $("[data-events-past]");
   if (pa) pa.innerHTML = past.map((e) => cardHTML(e, true)).join("");
+  markPosters();
+}
+
+// Portrait posters are shown whole (no cropping); landscape photos keep filling the card.
+function markPosters() {
+  document.querySelectorAll(".card__media img").forEach((img) => {
+    const check = () => { if (img.naturalHeight > img.naturalWidth * 1.05) img.closest(".card__media").classList.add("is-poster"); };
+    if (img.complete && img.naturalWidth) check(); else img.addEventListener("load", check, { once: true });
+  });
 }
 
 function startCountdowns() {
