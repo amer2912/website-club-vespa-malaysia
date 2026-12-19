@@ -49,7 +49,7 @@
       $("#tk-size").parentElement.hidden = true;
       $("#tk-collected").parentElement.querySelector("dt").textContent = "Check-in · Hadir";
       $("#tk-collected").textContent = t.checked_in_at ? `Checked in · ${fmt(t.checked_in_at)}` : "Not yet · Belum";
-      $("#tk-hint").innerHTML = 'Show this QR code at the registration counter when you arrive. A screenshot works too. Your order number is your lucky draw number.<br><span class="muted">Tunjukkan kod QR ini di kaunter pendaftaran semasa tiba. Screenshot pun boleh. Nombor tempahan anda ialah nombor cabutan bertuah.</span>';
+      $("#tk-hint").innerHTML = 'Show this QR code at the registration counter when you arrive. A screenshot works too. Your lucky draw number is given at the counter.<br><span class="muted">Tunjukkan kod QR ini di kaunter pendaftaran semasa tiba. Screenshot pun boleh. Nombor cabutan bertuah diberi di kaunter.</span>';
     } else if (t.shirt_size === "Pack" || PACK_EVENTS.has(t.event_id)) {
       $("#tk-collected").parentElement.querySelector("dt").textContent = "Pack · Pek";
       $("#tk-hint").innerHTML = 'Show this QR code at the counter to collect your pack. A screenshot works too. No postage: collect it at the event.<br><span class="muted">Tunjukkan kod QR ini di kaunter untuk ambil pek anda. Screenshot pun boleh. Tiada pos, sila ambil di tapak acara.</span>';
