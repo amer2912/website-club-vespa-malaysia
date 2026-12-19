@@ -36,9 +36,11 @@
       lang: "Bahasa Melayu",
       wkName: "Please enter the buyer's name.", wkPhone: "Please enter a valid phone number.", wkSize: "Please choose a size.",
       wkPaid: "Tick the box to confirm the payment has been received.", wkSaving: "Saving…",
-      wkDone: "SAVED · Lucky draw number", wkTell: "Tell the buyer this number. Ticket link (QR):", wkCopy: "Copy WhatsApp message", wkCopied: "Copied.",
-      wkMsg: (no, url, title) => `${title}\nThank you! Your lucky draw number: ${no}\nTicket (QR code): ${url}`,
+      wkDone: "SAVED · Order number", wkTell: "Ticket link (QR) for the buyer:", wkCopy: "Copy WhatsApp message", wkCopied: "Copied.",
+      wkMsg: (no, url, title) => `${title}\nThank you! Your order number: ${no}\nTicket (QR code): ${url}`,
       wkHanded: "T-shirt handed over", wkNotHanded: "T-shirt not handed over yet", wkNone: "No walk-in sales yet.", wkAgain: "New sale",
+      wkCheckin: "Check in now (participant is here)", wkIn: "Checked in", wkNotIn: "Not checked in yet",
+      wkMember: (m, p) => `VCM member (show member card): ${m} instead of ${p}`, wkPrice: (p, m) => `Price: ${p}${m ? ` · VCM members ${m}` : ""}`,
     },
     ms: {
       notSetUp: "Sistem belum disediakan.", fillLogin: "Sila isi username dan kata laluan.", badLogin: "Username atau kata laluan salah.",
@@ -61,9 +63,11 @@
       lang: "English",
       wkName: "Sila isi nama pembeli.", wkPhone: "Sila isi nombor telefon yang sah.", wkSize: "Sila pilih saiz.",
       wkPaid: "Tandakan kotak untuk sahkan bayaran sudah diterima.", wkSaving: "Menyimpan…",
-      wkDone: "DISIMPAN · Nombor cabutan bertuah", wkTell: "Beritahu pembeli nombor ini. Pautan tiket (QR):", wkCopy: "Salin mesej WhatsApp", wkCopied: "Disalin.",
-      wkMsg: (no, url, title) => `${title}\nTerima kasih! Nombor cabutan bertuah anda: ${no}\nTiket (kod QR): ${url}`,
+      wkDone: "DISIMPAN · Nombor tempahan", wkTell: "Pautan tiket (QR) untuk pembeli:", wkCopy: "Salin mesej WhatsApp", wkCopied: "Disalin.",
+      wkMsg: (no, url, title) => `${title}\nTerima kasih! Nombor tempahan anda: ${no}\nTiket (kod QR): ${url}`,
       wkHanded: "Baju sudah diserahkan", wkNotHanded: "Baju belum diserahkan", wkNone: "Belum ada jualan walk-in.", wkAgain: "Jualan baru",
+      wkCheckin: "Tanda hadir sekarang (peserta ada di sini)", wkIn: "Sudah hadir", wkNotIn: "Belum hadir",
+      wkMember: (m, p) => `Ahli VCM (tunjuk kad ahli): ${m}, bukan ${p}`, wkPrice: (p, m) => `Harga: ${p}${m ? ` · Ahli VCM ${m}` : ""}`,
     },
   };
   let lang = "en";
@@ -83,7 +87,8 @@
   let current = null;      // selected event
   let pendingEmail = "";
   let sizeOptions = null;  // sizes the super admin may switch to (null for everyone else)
-  let walkinSizes = null;  // sizes for walk-in sales (null when walk-in is off for this event/login)
+  let walkinSizes = null;
+  let walkinPrices = null; // { price_cents, member_price_cents } for the Walk-in tab  // sizes for walk-in sales (null when walk-in is off for this event/login)
 
   /* ---------- login ---------- */
   // Username login: counter accounts are created by AJK in Supabase as
@@ -158,6 +163,13 @@
       // Walk-in tab: only for events with walk-in turned on (SQL 019).
       const { data, error } = await sb.rpc("event_walkin_sizes", { p_event: id });
       if (current?.id === id) walkinSizes = !error && Array.isArray(data) && data.length ? data : null;
+      // Prices for the Walk-in tab (SQL 027; without it the tab works as before).
+      walkinPrices = null;
+      if (walkinSizes) {
+        const { data: info, error: infoError } = await sb.rpc("event_walkin_info", { p_event: id });
+        const row = Array.isArray(info) ? info[0] : info;
+        if (current?.id === id && !infoError && row) walkinPrices = row;
+      }
     }
     setupWalkin();
     $("#ct-event-name").textContent = `${current.title}${current.can_work ? "" : tr("viewOnly")}`;
@@ -183,6 +195,18 @@
     const keep = $("#wk-size").value;
     $("#wk-size").innerHTML = `<option value="">—</option>` + walkinSizes.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
     if (walkinSizes.includes(keep)) $("#wk-size").value = keep;
+    // Registration-only events ("Entry"): no size to choose, and "handed over" means checked in.
+    const entryOnly = walkinSizes.length === 1 && walkinSizes[0] === "Entry";
+    $("#wk-size-field").hidden = entryOnly;
+    if (entryOnly) $("#wk-size").value = "Entry";
+    const hl = $("#wk-handover-label");
+    hl.textContent = entryOnly ? tr("wkCheckin") : (lang === "ms" ? hl.dataset.ms : hl.dataset.en);
+    const rmOf = (c) => `RM${(c / 100).toLocaleString("en-MY")}`;
+    const p = walkinPrices;
+    $("#wk-price").hidden = !p;
+    $("#wk-member-wrap").hidden = !(p && p.member_price_cents);
+    if (p) $("#wk-price").textContent = tr("wkPrice", rmOf(p.price_cents), p.member_price_cents ? rmOf(p.member_price_cents) : "");
+    if (p && p.member_price_cents) $("#wk-member-label").textContent = tr("wkMember", rmOf(p.member_price_cents), rmOf(p.price_cents));
   }
   $("#wk-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -197,10 +221,13 @@
     btn.disabled = true;
     const label = btn.textContent;
     btn.textContent = tr("wkSaving");
-    const { data, error } = await sb.rpc("event_walkin_sale", {
+    const args = {
       p_event: current.id, p_name: name, p_phone: phone, p_size: size,
       p_method: $("#wk-method").value, p_handover: $("#wk-handover").checked,
-    });
+    };
+    // Member price only when offered (SQL 027) and ticked.
+    if (!$("#wk-member-wrap").hidden && $("#wk-member").checked) args.p_member = true;
+    const { data, error } = await sb.rpc("event_walkin_sale", args);
     btn.disabled = false;
     btn.textContent = label;
     const r = Array.isArray(data) ? data[0] : data;
@@ -211,7 +238,7 @@
     box.innerHTML = `
       <div class="wk-done">${tr("wkDone")}</div>
       <div class="wk-no">${esc(r.order_no)}</div>
-      <p><strong>${esc(r.full_name)}</strong> · ${esc(r.shirt_size)} · RM${(r.amount_cents / 100).toLocaleString("en-MY")} · ${r.handed_over ? tr("wkHanded") : tr("wkNotHanded")}</p>
+      <p><strong>${esc(r.full_name)}</strong>${r.shirt_size === "Entry" ? "" : ` · ${esc(r.shirt_size)}`} · RM${(r.amount_cents / 100).toLocaleString("en-MY")} · ${r.shirt_size === "Entry" ? (r.handed_over ? tr("wkIn") : tr("wkNotIn")) : (r.handed_over ? tr("wkHanded") : tr("wkNotHanded"))}</p>
       <p class="muted">${tr("wkTell")}<br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></p>
       <div class="form-actions"><button class="btn btn--line btn--small" type="button" id="wk-copy">${tr("wkCopy")}</button><button class="btn btn--small" type="button" id="wk-again">${tr("wkAgain")}</button></div>`;
     box.hidden = false;
@@ -221,7 +248,8 @@
       try { await navigator.clipboard.writeText(text); note(tr("wkCopied"), "success"); } catch { window.prompt(tr("wkCopy"), text); }
     });
     $("#wk-again").addEventListener("click", () => {
-      $("#wk-name").value = ""; $("#wk-phone").value = ""; $("#wk-size").value = ""; $("#wk-paid").checked = false; $("#wk-handover").checked = true;
+      $("#wk-name").value = ""; $("#wk-phone").value = ""; $("#wk-paid").checked = false; $("#wk-handover").checked = true; $("#wk-member").checked = false;
+      setupWalkin();
       box.hidden = true; $("#wk-form").hidden = false; note(""); $("#wk-name").focus();
     });
     box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -497,6 +525,7 @@
     if (dlg.open && $("#ct-card").dataset.code) openTicket($("#ct-card").dataset.code);
     if (!$("[data-pane=summary]").hidden) loadSummary();
     if (!$("[data-pane=search]").hidden) search();
+    if (current) setupWalkin();
     if (!$("[data-pane=walkin]").hidden) loadWalkins();
   });
   applyStaticText();
